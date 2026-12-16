@@ -8,18 +8,19 @@ import { dayKey, type Journal } from "@/lib/explorer";
 import { useGameStore } from "@/store/useGameStore";
 import { SpeakButton } from "../SpeakButton";
 import { ReadingCheck } from "./ReadingCheck";
-import { readingBands, readingBand, suggestedBook } from "@/lib/reading-placement";
+import { readingOrder, readingBands, readingBand, suggestedBook } from "@/lib/reading-placement";
 import { record } from "./journal";
 import styles from "./Explorer.module.css";
 import shelf from "./Bookshelf.module.css";
 
 interface Props {
+  initialBook?:string;
   profile:string;
   entries:Journal;
   openActivity:(trail:"sounds"|"read")=>void;
 }
-export function Bookshelf({profile,entries,openActivity}:Props) {
-  const [open,setOpen]=useState<LittleBook|null>(null);
+export function Bookshelf({profile,entries,openActivity,initialBook}:Props) {
+  const [open,setOpen]=useState<LittleBook|null>(()=>bookSets.flatMap(set=>set.books).find(book=>book.id===initialBook)??null);
   const has=(key:string)=>!!entries[key];
   const recommended=suggestedBook(entries);
   const [checking,setChecking]=useState(false);
@@ -44,7 +45,7 @@ export function Bookshelf({profile,entries,openActivity}:Props) {
       <button className={styles.main} onClick={()=>{setChecking(true);window.scrollTo(0,0);}}>Try the reading check</button>
     </section>
     <section className={styles.card}><h2>Sound sets</h2><p>{setsComplete} of {bookSets.length} sets finished</p>
-      {bookSets.map(set=><details className={shelf.set} key={set.id} open={set.books.includes(recommended!) || undefined}>
+      {readingOrder(entries).map(set=><details className={shelf.set} key={set.id} open={set.books.includes(recommended!) || undefined}>
         <summary><span aria-hidden="true">{set.icon}</span> {set.name}<small>{set.books.filter(b=>has(bookKey(b.id,"evidence"))).length} / {set.books.length}</small></summary>
         <div className={shelf.titles}>{set.books.map(b=><button className={styles.choice} key={b.id} onClick={()=>setOpen(b)}>
           {b.title}<small>{has(bookKey(b.id,"evidence"))?"✓ Read again":has(bookKey(b.id,"word"))?"Continue reading":"Open book"}</small></button>)}</div>

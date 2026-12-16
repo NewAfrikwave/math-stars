@@ -1,5 +1,7 @@
 import type { Domain, Lesson, LessonProgressState } from "@/lib/types";
 
+type MissionProgress = Pick<LessonProgressState, "status"> & Partial<LessonProgressState>;
+
 export interface NextMission {
   lesson: Lesson;
   domain: Domain;
@@ -9,7 +11,7 @@ export interface NextMission {
 
 export function chooseNextMission(
   curriculum: Domain[],
-  progress: Record<string, LessonProgressState>,
+  progress: Record<string, MissionProgress>,
   checkpointLessonId?: string,
 ): NextMission {
   const lessons = curriculum.flatMap((domain) =>
@@ -56,7 +58,7 @@ export function chooseNextMission(
   return { ...review, returning: false, gradeComplete: true };
 }
 
-function practiceTime(progress: LessonProgressState | undefined) {
+function practiceTime(progress: MissionProgress | undefined) {
   const timestamp = progress?.lastPlayedAt ?? progress?.completedAt;
   if (!timestamp) return 0;
   const parsed = Date.parse(timestamp);

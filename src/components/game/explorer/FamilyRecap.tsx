@@ -1,12 +1,14 @@
 "use client";
 import { dayOffset,outcomes,skillInfo,independentAfterHelp,practiceWeek,pathProgress,trails } from "@/lib/explorer";
+import { FamilyPaths } from "../LearningPaths";
+import type { PathSnapshot } from "@/lib/learning-paths";
 import { FamilyMemory } from "../MemoryReview";
 import { ReadingSettings } from "./ReadingCheck";
 import { postTakeaway } from "@/lib/trading-post";
 import { useJournal,usePracticeDay } from "./journal";
 import s from "./Explorer.module.css";
 
-export function FamilyRecap({profile,name,level,dates}:{dates:Record<string,string>;profile:string;name:string;level:string}) {
+export function FamilyRecap({profile,name,level,dates,snapshot}:{snapshot?:PathSnapshot;dates:Record<string,string>;profile:string;name:string;level:string}) {
   const {entries,status,ready,refresh}=useJournal(profile);
   const day=usePracticeDay();
   const start=dayOffset(day,-6);
@@ -26,8 +28,9 @@ export function FamilyRecap({profile,name,level,dates}:{dates:Record<string,stri
     {title:"Practiced with Pip’s demonstration",rows:latest.filter(([,e])=>e.kind==="guided")}
   ];
   const next=latest.find(([,e])=>e.kind==="helped" || e.kind==="hint");
-  return <article className={s.recap}><h2>{name}’s practice recap</h2><p>Last seven days in School Practice and the explorer activities. Each skill shows the latest attempt, or a demonstration if there was no attempt.</p>
+  return <article className={s.recap}><h2>{name}’s practice recap</h2>
     {!ready?<p role="status">Opening practice records…</p>:<>
+      {snapshot && <FamilyPaths snapshot={snapshot} entries={entries} level={level}/>}
       <section className={s.week}>
         <h3>Discovery path · {path.completed} of 3 today</h3>
         <p>{path.next?"Next up · "+trails[path.next.trail][0]:"All three stops finished today!"}</p>
@@ -42,6 +45,7 @@ export function FamilyRecap({profile,name,level,dates}:{dates:Record<string,stri
       <FamilyMemory level={level} dates={dates} entries={entries} day={day}/>
       <ReadingSettings profile={profile} entries={entries}/>
       {post && <section><h3>Pip’s Trading Post</h3><p>{post}</p></section>}
+      {latest.length>0 && <p>Last seven days in School Practice and explorer activities. Each skill shows the latest attempt, or a demonstration if there was no attempt.</p>}
       {sections.filter(section=>section.rows.length).map(({title,rows})=>{
         return <section key={title}><h3>{title}</h3>{rows.length?<ul>{rows.map(([id])=><li key={id}>{skillInfo(id)?.[0]}{improved.has(id) && <strong className={s.growth}>With help → on their own</strong>}</li>)}</ul>:<p>No attempts in this category yet.</p>}</section>;
       })}

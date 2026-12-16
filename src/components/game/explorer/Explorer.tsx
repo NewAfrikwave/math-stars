@@ -21,12 +21,12 @@ import { bookSets, setFinished } from "@/lib/decodable-books";
 import { stages,type Stage } from "./activities";
 import s from "./Explorer.module.css";
 
-export function Explorer({start,room=false,books=false}:{start?:Trail;room?:boolean;books?:boolean}) {
+export function Explorer({start,room=false,books=false,bookId}:{bookId?:string;start?:Trail;room?:boolean;books?:boolean}) {
   const profile=useGameStore(st=>st.currentProfileId);
   const level=useGameStore(st=>st.level)??"grade3";
-  return profile?<Hub key={profile} profile={profile} level={level} start={start} room={room} books={books}/>:null;
+  return profile?<Hub key={profile} profile={profile} level={level} bookId={bookId} start={start} room={room} books={books}/>:null;
 }
-function Hub({profile,level,start,room,books}:{profile:string;level:string;start?:Trail;room:boolean;books:boolean}) {
+function Hub({profile,level,start,room,books,bookId}:{bookId?:string;profile:string;level:string;start?:Trail;room:boolean;books:boolean}) {
   const home=useGameStore(st=>st.setView);
   const {entries,ready,status,refresh}=useJournal(profile);
   const [trail,setTrail]=useState<Trail|undefined>(start);
@@ -34,10 +34,11 @@ function Hub({profile,level,start,room,books}:{profile:string;level:string;start
   const [inPost,setPost]=useState(false);
   const [inRoom,setRoom]=useState(room);
   const [inBooks,setBooks]=useState(books);
+  const [initialBook,setInitialBook]=useState(bookId);
   const day=usePracticeDay();
   const [finished,setFinished]=useState<Trail|null>(null);
   const go=(t:Trail)=>{setTrail(t);setFinished(null);};
-  const back=()=>{if(mission || trail || inRoom || inBooks || inPost){setMission(null);setPost(false);setBooks(false);setTrail(undefined);setRoom(false);setFinished(null);}else home({name:"home"});};
+  const back=()=>{if(inBooks && bookId){home({name:"paths",subject:"reading"});return;}if(mission || trail || inRoom || inBooks || inPost){setMission(null);setPost(false);setBooks(false);setTrail(undefined);setRoom(false);setFinished(null);}else home({name:"home"});};
   const onMap=!(mission||trail||inRoom||inBooks||inPost);
   const top=useRef<HTMLDivElement>(null);
   useEffect(()=>{
@@ -45,11 +46,11 @@ function Hub({profile,level,start,room,books}:{profile:string;level:string;start
     top.current?.focus({preventScroll:true});
   },[mission,trail,inRoom,inBooks,inPost,ready]);
   return <div ref={top} tabIndex={-1} className={onMap?s.mapPage:s.page}>
-    <button className={s.back} onClick={back}>{!onMap?"Back to my path":"Back to home"}</button>
+    <button className={s.back} onClick={back}>{inBooks && bookId?"Back to reading path":!onMap?"Back to my path":"Back to home"}</button>
     {!ready?<section className={s.card} role="status">Opening your explorer notebook…</section>:
       mission?<DiscoveryGame key={[profile,day,level,mission].join("/")} game={mission} profile={profile} day={day} level={level} entries={entries} onRoom={()=>{setMission(null);setRoom(true);}}/>:
       inPost?<TradingPost key={profile+day+level} profile={profile} day={day} level={level} entries={entries} onRoom={()=>{setPost(false);setRoom(true);}}/>:
-      inBooks?<Bookshelf profile={profile} entries={entries} openActivity={t=>{setBooks(false);go(t);}}/>:
+      inBooks?<Bookshelf initialBook={initialBook} profile={profile} entries={entries} openActivity={t=>{setInitialBook(undefined);setBooks(false);go(t);}}/>:
       inRoom?<Room profile={profile} entries={entries} onFind={()=>setRoom(false)} onTrade={()=>setPost(true)}/>:
       trail?<TrailGame key={day+activityLevel(level,trail,entries)+trail} day={day} level={activityLevel(level,trail,entries)} trail={trail} profile={profile} entries={entries} finish={()=>{
         void record(profile,[["finish/"+day+"/"+trail,"done"],["stamp/"+trail,"earned"]]);
