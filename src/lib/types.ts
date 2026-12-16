@@ -209,7 +209,7 @@ export interface GenContext {
   difficulty?: Difficulty;
 }
 
-export type Level = "preschool" | "grade1" | "grade2" | "grade3" | "grade4";
+export type Level = "preschool" | "kindergarten" | "grade1" | "grade2" | "grade3" | "grade4";
 
 export type GameView =
   | { name: "landing" }
@@ -224,6 +224,7 @@ export type GameView =
   | { name: "results"; lessonId: string; score: number; stars: number; correct: number; total: number }
   | { name: "achievements" }
   | { name: "tutor"; lessonId?: string }
+  | { name: "memory" }
   | { name: "review" }
   | { name: "daily" }
   | { name: "worksheet"; lessonId?: string }

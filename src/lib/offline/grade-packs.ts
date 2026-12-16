@@ -1,5 +1,6 @@
 import { CURRICULUM } from "@/lib/curriculum";
 import { PRESCHOOL_CURRICULUM } from "@/lib/preschool";
+import { KINDERGARTEN_CURRICULUM } from "@/lib/kindergarten";
 import { GRADE1_CURRICULUM } from "@/lib/grade1";
 import { GRADE2_CURRICULUM } from "@/lib/grade2";
 import { GRADE4_CURRICULUM } from "@/lib/grade4";
@@ -9,6 +10,7 @@ import type { Level } from "@/lib/types";
 
 const GRADE_DEFINITIONS = {
   preschool: { label: "Preschool", curricula: PRESCHOOL_CURRICULUM },
+  kindergarten: { label: "Kindergarten", curricula: KINDERGARTEN_CURRICULUM },
   grade1: { label: "Grade 1", curricula: GRADE1_CURRICULUM },
   grade2: { label: "Grade 2", curricula: GRADE2_CURRICULUM },
   grade3: { label: "Grade 3", curricula: CURRICULUM },

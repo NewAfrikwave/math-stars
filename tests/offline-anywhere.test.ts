@@ -27,9 +27,9 @@ describe("Math Stars Anywhere", () => {
   });
 
   test("ships a versioned downloadable pack for every supported grade", () => {
-    expect(OFFLINE_LEVELS).toEqual(["preschool", "grade1", "grade2", "grade3", "grade4"]);
+    expect(OFFLINE_LEVELS).toEqual(["preschool", "kindergarten", "grade1", "grade2", "grade3", "grade4"]);
     const metadata = listGradePackMetadata();
-    expect(metadata).toHaveLength(5);
+    expect(metadata).toHaveLength(6);
     for (const item of metadata) {
       const pack = buildGradePack(item.level);
       expect(pack.lessonCount).toBeGreaterThan(0);

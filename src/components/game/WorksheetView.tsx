@@ -15,6 +15,7 @@ import {
 import type { Problem } from "@/lib/types";
 import { CURRICULUM, findLesson } from "@/lib/curriculum";
 import { PRESCHOOL_CURRICULUM, findPsLesson } from "@/lib/preschool";
+import { KINDERGARTEN_CURRICULUM, findKLesson } from "@/lib/kindergarten";
 import { GRADE1_CURRICULUM, findG1Lesson } from "@/lib/grade1";
 import { GRADE2_CURRICULUM, findG2Lesson } from "@/lib/grade2";
 import { GRADE4_CURRICULUM, findG4Lesson } from "@/lib/grade4";
@@ -31,7 +32,7 @@ export function WorksheetView({ lessonId }: { lessonId?: string }) {
   const [seed, setSeed] = useState(0); // bump to regenerate
   const [showAnswers, setShowAnswers] = useState(false);
 
-  const found = selectedLessonId ? (findLesson(selectedLessonId) ?? findPsLesson(selectedLessonId) ?? findG1Lesson(selectedLessonId) ?? findG2Lesson(selectedLessonId) ?? findG4Lesson(selectedLessonId)) : null;
+  const found = selectedLessonId ? (findLesson(selectedLessonId) ?? findPsLesson(selectedLessonId) ?? findKLesson(selectedLessonId) ?? findG1Lesson(selectedLessonId) ?? findG2Lesson(selectedLessonId) ?? findG4Lesson(selectedLessonId)) : null;
 
   const problems = useMemo<Problem[]>(() => {
     if (!found) return [];
@@ -63,7 +64,7 @@ export function WorksheetView({ lessonId }: { lessonId?: string }) {
         <Card className="mt-6 p-4">
           <p className="mb-2 font-display font-bold">Choose a lesson:</p>
           <div className="nice-scroll max-h-72 space-y-1 overflow-y-auto pr-1">
-            {[...CURRICULUM, ...PRESCHOOL_CURRICULUM, ...GRADE1_CURRICULUM, ...GRADE2_CURRICULUM, ...GRADE4_CURRICULUM].flatMap((domain) =>
+            {[...CURRICULUM, ...PRESCHOOL_CURRICULUM, ...KINDERGARTEN_CURRICULUM, ...GRADE1_CURRICULUM, ...GRADE2_CURRICULUM, ...GRADE4_CURRICULUM].flatMap((domain) =>
               domain.lessons.map((lesson) => (
                 <button
                   key={lesson.id}

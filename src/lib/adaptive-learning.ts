@@ -1,6 +1,7 @@
 import type { Domain, LessonProgressState, Level } from "@/lib/types";
 import { CURRICULUM } from "@/lib/curriculum";
 import { PRESCHOOL_CURRICULUM } from "@/lib/preschool";
+import { KINDERGARTEN_CURRICULUM } from "@/lib/kindergarten";
 import { GRADE1_CURRICULUM } from "@/lib/grade1";
 import { GRADE2_CURRICULUM } from "@/lib/grade2";
 import { GRADE4_CURRICULUM } from "@/lib/grade4";
@@ -50,6 +51,7 @@ function masteryForDomain(domain: Domain, progress: Record<string, LessonProgres
 
 function curriculumForLevel(level: Level | null): Domain[] {
   if (level === "preschool") return PRESCHOOL_CURRICULUM;
+  if (level === "kindergarten") return KINDERGARTEN_CURRICULUM;
   if (level === "grade1") return GRADE1_CURRICULUM;
   if (level === "grade2") return GRADE2_CURRICULUM;
   if (level === "grade4") return GRADE4_CURRICULUM;

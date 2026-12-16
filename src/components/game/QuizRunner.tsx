@@ -45,6 +45,7 @@ export interface QuizRunnerProps {
   onExit: () => void;
   onFinish: (result: { correct: number; total: number }) => void | Promise<void>;
   onCheckpoint?: (result: { nextIndex: number; correct: number; total: number }) => CheckpointClientOutcome | void | Promise<CheckpointClientOutcome | void>;
+  onRecall?: (lessonId:string,correct:boolean,hint:boolean)=>void;
   onRestart?: () => void | Promise<void>;
   initialIndex?: number;
   initialCorrectCount?: number;
@@ -61,6 +62,7 @@ export function QuizRunner({
   onFinish,
   onCheckpoint,
   onRestart,
+  onRecall,
   initialIndex = 0,
   initialCorrectCount = 0,
   resumeReadyToFinish = false,
@@ -113,6 +115,12 @@ export function QuizRunner({
       stop();
     };
   }, [problem?.id, preschool, soundOn, speak, stop, problem]);
+
+  useEffect(() => {
+    if (!celebrate) return;
+    const timer = window.setTimeout(() => setCelebrate(false), 2800);
+    return () => window.clearTimeout(timer);
+  }, [celebrate]);
 
   if (problems.length === 0) {
     return (
@@ -171,20 +179,15 @@ export function QuizRunner({
     }
   };
 
-  useEffect(() => {
-    if (!celebrate) return;
-    const timer = window.setTimeout(() => setCelebrate(false), 2800);
-    return () => window.clearTimeout(timer);
-  }, [celebrate]);
-
   const handleSubmit = async (override?: unknown) => {
     if (submitted || resumeReadyToFinish) return;
     const answer = resolveSubmittedAnswer(problem, currentAnswer, override);
     if (answer === null || answer === "" || answer === undefined) return;
     const ok = checkAnswer(problem, answer);
+    onRecall?.(problem.lessonId,ok,showHint);
     setSubmitted(true);
     if (ok) {
-      const praise = correctAnswerPraise(preschool || level === "grade1", index, correctCountRef.current, studentName);
+      const praise = correctAnswerPraise(preschool || level === "kindergarten" || level === "grade1", index, correctCountRef.current, studentName);
       correctCountRef.current += 1;
       setCorrectCount(correctCountRef.current);
       setPraiseText(praise);
@@ -325,7 +328,7 @@ export function QuizRunner({
                 </div>
               )}
 
-              <motion.ol variants={staggerContainer} initial="hidden" animate="visible" className="mt-8 space-y-5">
+              {(!onRecall || showHint || submitted) && <motion.ol variants={staggerContainer} initial="hidden" animate="visible" className="mt-8 space-y-5">
                 {steps.map((step, stepIndex) => (
                   <motion.li variants={staggerItem} key={step.title} className="flex gap-3">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#dfead7] font-display text-sm font-bold text-[#285f3b]">
@@ -337,7 +340,7 @@ export function QuizRunner({
                     </div>
                   </motion.li>
                 ))}
-              </motion.ol>
+              </motion.ol>}
             </section>
 
             <section className="flex min-w-0 flex-col p-5 sm:p-7 lg:p-9">
@@ -490,9 +493,9 @@ export function QuizRunner({
             <div className="flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-200">
               <Mic2 className="h-4 w-4" /> Voice ready
             </div>
-            <button onClick={() => void restart()} disabled={checkpointSaving || finishing} className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground disabled:opacity-50">
+            {!onRecall && <button onClick={() => void restart()} disabled={checkpointSaving || finishing} className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground disabled:opacity-50">
               <RotateCcw className="h-3.5 w-3.5" /> Restart
-            </button>
+            </button>}
           </div>
         </div>
       </div>

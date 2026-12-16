@@ -14,7 +14,7 @@ const cheers = {
 // learner read the explanation and advance while the stars are still moving.
 export function AnswerCheer({ turn = 0, children }: { turn?: number; children?: ReactNode }) {
   const level = useGameStore(state => state.level);
-  const band = level === "preschool" || level === "grade1" ? "early" : level === "grade2" ? "growing" : "older";
+  const band = level === "preschool" || level === "kindergarten" || level === "grade1" ? "early" : level === "grade2" ? "growing" : "older";
   const phrases = cheers[band];
   return <span className={styles.cheer} data-band={band}>
     <span className={styles.medal} aria-hidden="true">

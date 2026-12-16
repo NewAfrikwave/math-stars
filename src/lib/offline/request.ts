@@ -127,7 +127,7 @@ async function offlineSettings(body: Record<string, unknown>, profileId: string)
     createdAt,
     payload: {
       ...(typeof body.soundOn === "boolean" ? { soundOn: body.soundOn } : {}),
-      ...(["preschool", "grade1", "grade2", "grade3", "grade4"].includes(String(body.level)) ? { level: body.level as Level } : {}),
+      ...(["preschool", "kindergarten", "grade1", "grade2", "grade3", "grade4"].includes(String(body.level)) ? { level: body.level as Level } : {}),
     },
   });
   await requestBackgroundSync();

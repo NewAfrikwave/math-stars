@@ -8,6 +8,7 @@ import { ArrowLeft, RefreshCw, Star, Lock, PlayCircle } from "lucide-react";
 import type { Problem } from "@/lib/types";
 import { findLesson, CURRICULUM, ALL_LESSONS } from "@/lib/curriculum";
 import { findPsLesson, PRESCHOOL_CURRICULUM, PRESCHOOL_LESSON_IDS } from "@/lib/preschool";
+import { KINDERGARTEN_CURRICULUM, KINDERGARTEN_LESSON_IDS } from "@/lib/kindergarten";
 import { GRADE1_CURRICULUM, GRADE1_LESSON_IDS } from "@/lib/grade1";
 import { GRADE2_CURRICULUM, GRADE2_LESSON_IDS } from "@/lib/grade2";
 import { GRADE4_CURRICULUM, GRADE4_LESSON_IDS } from "@/lib/grade4";
@@ -31,6 +32,7 @@ export function ReviewView() {
     void progressSig;
     const ids =
       level === "preschool" ? PRESCHOOL_LESSON_IDS :
+      level === "kindergarten" ? KINDERGARTEN_LESSON_IDS :
       level === "grade1" ? GRADE1_LESSON_IDS :
       level === "grade2" ? GRADE2_LESSON_IDS :
       level === "grade4" ? GRADE4_LESSON_IDS :
@@ -77,7 +79,7 @@ export function ReviewView() {
         emoji="🔄"
         problems={problems}
         soundOn={soundOn}
-        preschool={level === "preschool" || level === "grade1"}
+        preschool={level === "preschool" || level === "kindergarten" || level === "grade1"}
         onExit={() => setRunning(false)}
         onFinish={({ correct, total }) => {
           // Record review as a light touch — don't create lesson results, just
@@ -143,7 +145,7 @@ export function ReviewView() {
             {queue.map((item, i) => {
               const found = findLessonAny(item.lessonId);
               if (!found) return null;
-              const domain = [...CURRICULUM, ...PRESCHOOL_CURRICULUM, ...GRADE1_CURRICULUM, ...GRADE2_CURRICULUM, ...GRADE4_CURRICULUM].find((d) => d.id === found.domain.id);
+              const domain = [...CURRICULUM, ...PRESCHOOL_CURRICULUM, ...KINDERGARTEN_CURRICULUM, ...GRADE1_CURRICULUM, ...GRADE2_CURRICULUM, ...GRADE4_CURRICULUM].find((d) => d.id === found.domain.id);
               return (
                 <motion.div
                   key={item.lessonId}

@@ -93,8 +93,8 @@ export function ArcadeView() {
   useEffect(() => {
     if (!soundOn || !run?.question || feedback) return;
     const timer = window.setTimeout(() => {
-      if (navigator.onLine) speak(questionSpeech, { speed: level === "preschool" ? 0.82 : 0.92 });
-      else speakImmediately(questionSpeech, { speed: level === "preschool" ? 0.82 : 0.92 });
+      if (navigator.onLine) speak(questionSpeech, { speed: (level === "preschool" || level === "kindergarten") ? 0.82 : 0.92 });
+      else speakImmediately(questionSpeech, { speed: (level === "preschool" || level === "kindergarten") ? 0.82 : 0.92 });
     }, 450);
     return () => {
       window.clearTimeout(timer);
@@ -109,18 +109,18 @@ export function ArcadeView() {
     speakImmediately(arcadeFeedbackSpeech({
       correct: feedback.correct,
       explanation: feedback.explanation,
-      youngerLearner: level === "preschool" || level === "grade1",
+      youngerLearner: (level === "preschool" || level === "kindergarten") || level === "grade1",
       questionIndex: run.nextIndex,
       correctCount: run.correctCount,
       studentName,
-    }), { speed: level === "preschool" ? 0.84 : 0.94 });
+    }), { speed: (level === "preschool" || level === "kindergarten") ? 0.84 : 0.94 });
   }, [feedback, level, playCorrect, playWrong, run, soundOn, speakImmediately, studentName]);
 
   useEffect(() => {
     if (!soundOn || run?.status !== "completed") return;
     const timer = window.setTimeout(() => speakImmediately(
       arcadeRoundSpeech(studentName, run.correctCount, run.total, run.coinsEarned),
-      { speed: level === "preschool" ? 0.86 : 0.96 },
+      { speed: (level === "preschool" || level === "kindergarten") ? 0.86 : 0.96 },
     ), 250);
     return () => {
       window.clearTimeout(timer);
@@ -298,7 +298,7 @@ export function ArcadeView() {
                       label="Hear question"
                       size="lg"
                       variant="solid"
-                      speed={level === "preschool" ? 0.82 : 0.92}
+                      speed={(level === "preschool" || level === "kindergarten") ? 0.82 : 0.92}
                       className="border-2 border-white/30 bg-emerald-600 px-5 shadow-lg hover:bg-emerald-500"
                     />
                   ) : (

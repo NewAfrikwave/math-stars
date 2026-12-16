@@ -1,6 +1,7 @@
 import type { RewardGoal } from "@prisma/client";
 import { CURRICULUM } from "@/lib/curriculum";
 import { PRESCHOOL_CURRICULUM } from "@/lib/preschool";
+import { KINDERGARTEN_CURRICULUM } from "@/lib/kindergarten";
 import { GRADE1_CURRICULUM } from "@/lib/grade1";
 import { GRADE2_CURRICULUM } from "@/lib/grade2";
 import { GRADE4_CURRICULUM } from "@/lib/grade4";
@@ -33,7 +34,7 @@ export const REWARD_PRESETS = [
 
 const curriculaByLevel = {
   preschool: PRESCHOOL_CURRICULUM,
-  grade1: GRADE1_CURRICULUM,
+  kindergarten: KINDERGARTEN_CURRICULUM, grade1: GRADE1_CURRICULUM,
   grade2: GRADE2_CURRICULUM,
   grade3: CURRICULUM,
   grade4: GRADE4_CURRICULUM,

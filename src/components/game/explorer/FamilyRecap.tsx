@@ -1,10 +1,12 @@
 "use client";
 import { dayOffset,outcomes,skillInfo,independentAfterHelp,practiceWeek,pathProgress,trails } from "@/lib/explorer";
+import { FamilyMemory } from "../MemoryReview";
+import { ReadingSettings } from "./ReadingCheck";
 import { postTakeaway } from "@/lib/trading-post";
 import { useJournal,usePracticeDay } from "./journal";
 import s from "./Explorer.module.css";
 
-export function FamilyRecap({profile,name,level}:{profile:string;name:string;level:string}) {
+export function FamilyRecap({profile,name,level,dates}:{dates:Record<string,string>;profile:string;name:string;level:string}) {
   const {entries,status,ready,refresh}=useJournal(profile);
   const day=usePracticeDay();
   const start=dayOffset(day,-6);
@@ -37,6 +39,8 @@ export function FamilyRecap({profile,name,level}:{profile:string;name:string;lev
         </ol>
         <p>{active} of 7 days with a finished stop. Includes free choice. Replays count once per day.</p>
       </section>
+      <FamilyMemory level={level} dates={dates} entries={entries} day={day}/>
+      <ReadingSettings profile={profile} entries={entries}/>
       {post && <section><h3>Pip’s Trading Post</h3><p>{post}</p></section>}
       {sections.filter(section=>section.rows.length).map(({title,rows})=>{
         return <section key={title}><h3>{title}</h3>{rows.length?<ul>{rows.map(([id])=><li key={id}>{skillInfo(id)?.[0]}{improved.has(id) && <strong className={s.growth}>With help → on their own</strong>}</li>)}</ul>:<p>No attempts in this category yet.</p>}</section>;

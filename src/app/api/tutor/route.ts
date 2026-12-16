@@ -5,6 +5,7 @@ import { getStudentForRequest } from "@/lib/student";
 import { logError } from "@/lib/settings";
 import { findLesson } from "@/lib/curriculum";
 import { findPsLesson } from "@/lib/preschool";
+import { findKLesson } from "@/lib/kindergarten";
 import { findG1Lesson } from "@/lib/grade1";
 import { findG2Lesson } from "@/lib/grade2";
 import { findG4Lesson } from "@/lib/grade4";
@@ -36,7 +37,7 @@ export async function POST(req: Request) {
   let lessonContext = "";
   let lessonForFallback: { title: string; subtitle?: string } | undefined;
   if (lessonId) {
-    const found = findLesson(lessonId) ?? findPsLesson(lessonId) ?? findG1Lesson(lessonId) ?? findG2Lesson(lessonId) ?? findG4Lesson(lessonId);
+    const found = findLesson(lessonId) ?? findPsLesson(lessonId) ?? findKLesson(lessonId) ?? findG1Lesson(lessonId) ?? findG2Lesson(lessonId) ?? findG4Lesson(lessonId);
     if (found) {
       lessonForFallback = { title: found.lesson.title, subtitle: found.lesson.subtitle };
       lessonContext = `\n\nThe learner is currently working on the lesson "${found.lesson.title}" (${found.lesson.subtitle}), part of the "${found.domain.title}" unit. Give hints and explanations that match this topic. Use small numbers and friendly examples.`;

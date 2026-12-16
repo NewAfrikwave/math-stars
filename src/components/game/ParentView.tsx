@@ -30,6 +30,7 @@ interface ProfileSummaryData {
   level: string;
   totalStars: number;
   streak: number;
+  practiceDates?: Record<string,string>;
   completedLessons: number;
   totalLessons: number;
   avgScore: number;
@@ -65,6 +66,7 @@ interface ActivityItem {
 
 function parentGradeLabel(level: string) {
   if (level === "preschool") return "Preschool";
+  if (level === "kindergarten") return "Kindergarten";
   if (level === "grade1") return "1st Grade";
   if (level === "grade2") return "2nd Grade";
   if (level === "grade4") return "4th Grade";
@@ -529,7 +531,7 @@ export function ParentView() {
         </div>
       )}
 
-      {selectedProfileId && <FamilyRecap key={selectedProfileId} profile={selectedProfileId} level={profiles.find(p=>p.id===selectedProfileId)?.level??"grade3"} name={profiles.find(p=>p.id===selectedProfileId)?.name??"Your learner"}/>}
+      {selectedProfileId && <FamilyRecap key={selectedProfileId} profile={selectedProfileId} dates={profiles.find(p=>p.id===selectedProfileId)?.practiceDates??{}} level={profiles.find(p=>p.id===selectedProfileId)?.level??"grade3"} name={profiles.find(p=>p.id===selectedProfileId)?.name??"Your learner"}/>}
       {selectedProfileId && (() => {
         const selected = profiles.find((profile) => profile.id === selectedProfileId);
         const domains = domainsForLevel(selected?.level ?? "grade3");

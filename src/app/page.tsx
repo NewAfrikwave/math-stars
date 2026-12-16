@@ -13,6 +13,7 @@ import { PracticeSession } from "@/components/game/PracticeSession";
 import { ResultsView } from "@/components/game/ResultsView";
 import { AchievementsView } from "@/components/game/AchievementsView";
 import { TutorView } from "@/components/game/TutorView";
+import { MemoryReview } from "@/components/game/MemoryReview";
 import { ReviewView } from "@/components/game/ReviewView";
 import { DailyChallengeView } from "@/components/game/DailyChallengeView";
 import { WorksheetView } from "@/components/game/WorksheetView";
@@ -41,7 +42,7 @@ async function loadProfileState(
   profileId: string,
   hydrate: (data: {
     studentName: string;
-    level: "preschool" | "grade1" | "grade2" | "grade3" | "grade4" | null;
+    level: "preschool" | "kindergarten" | "grade1" | "grade2" | "grade3" | "grade4" | null;
     totalStars: number;
     streak: number;
     soundOn: boolean;
@@ -160,7 +161,7 @@ export default function Page() {
             id: p.id,
             name: p.name,
             avatar: p.avatar,
-            level: (["preschool", "grade1", "grade2", "grade3", "grade4"].includes(p.level) ? p.level : "grade3") as "preschool" | "grade1" | "grade2" | "grade3" | "grade4",
+            level: (["preschool", "kindergarten", "grade1", "grade2", "grade3", "grade4"].includes(p.level) ? p.level : "grade3") as "preschool" | "kindergarten" | "grade1" | "grade2" | "grade3" | "grade4",
             totalStars: p.totalStars,
             streak: p.streak,
             lastPlayedAt: p.lastPlayedAt ?? null,
@@ -206,7 +207,7 @@ export default function Page() {
           return;
         }
         const list = data.profiles;
-        setProfiles(list.map((p) => ({ ...p, level: (["preschool", "grade1", "grade2", "grade3", "grade4"].includes(p.level) ? p.level : "grade3") as "preschool" | "grade1" | "grade2" | "grade3" | "grade4" })));
+        setProfiles(list.map((p) => ({ ...p, level: (["preschool", "kindergarten", "grade1", "grade2", "grade3", "grade4"].includes(p.level) ? p.level : "grade3") as "preschool" | "kindergarten" | "grade1" | "grade2" | "grade3" | "grade4" })));
         const saved = localStorage.getItem("mathstars-profile");
         const useId = saved && list.some((profile) => profile.id === saved) ? saved : list[0]?.id ?? null;
         if (useId) setCurrentProfile(useId);
@@ -249,6 +250,7 @@ export default function Page() {
               <p className="truncate font-display text-lg font-bold leading-none">{studentName}</p>
               <p className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
                 {level === "preschool" ? "Preschool"
+                : level === "kindergarten" ? "Kindergarten"
                 : level === "grade1" ? "1st Grade"
                 : level === "grade2" ? "2nd Grade"
                 : level === "grade4" ? "4th Grade"
@@ -336,6 +338,7 @@ export default function Page() {
             <Mascot size={28} />
             <span>
               <span className="font-semibold text-foreground">Math Stars</span> — {level === "preschool" ? "playful early math"
+              : level === "kindergarten" ? "kindergarten math"
               : level === "grade1" ? "1st grade math"
               : level === "grade2" ? "2nd grade math"
               : level === "grade4" ? "4th grade math"
@@ -416,6 +419,8 @@ function renderView(
       return <AchievementsView />;
     case "tutor":
       return <TutorView />;
+    case "memory":
+      return <MemoryReview/>;
     case "review":
       return <ReviewView />;
     case "daily":

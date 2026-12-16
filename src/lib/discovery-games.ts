@@ -14,7 +14,7 @@ export function exchange(blocks: Blocks, unit: 10 | 100): Blocks {
   return {...blocks, [unit]:blocks[unit]-1, [smaller]:blocks[smaller]+10};
 }
 export function shellOrder(level: string, fresh: boolean) {
-  if (level === "preschool") return fresh ? [6,3] as const : [5,2] as const;
+  if ((level === "preschool" || level === "kindergarten")) return fresh ? [6,3] as const : [5,2] as const;
   if (!fresh) return [32,17] as const;
   return level === "grade3" || level === "grade4" ? [768,291] as const : [41,16] as const;
 }

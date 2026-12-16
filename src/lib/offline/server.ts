@@ -2,6 +2,7 @@ import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { CURRICULUM } from "@/lib/curriculum";
 import { PRESCHOOL_CURRICULUM } from "@/lib/preschool";
+import { KINDERGARTEN_CURRICULUM } from "@/lib/kindergarten";
 import { GRADE1_CURRICULUM } from "@/lib/grade1";
 import { GRADE2_CURRICULUM } from "@/lib/grade2";
 import { GRADE4_CURRICULUM } from "@/lib/grade4";
@@ -11,7 +12,7 @@ import { dateKeyAtOffset, middayForClientDate, offlineLessonDates, safeOffset } 
 import type { OfflineEvent } from "@/lib/offline/types";
 import type { Level } from "@/lib/types";
 
-const LEVELS = new Set<Level>(["preschool", "grade1", "grade2", "grade3", "grade4"]);
+const LEVELS = new Set<Level>(["preschool", "kindergarten", "grade1", "grade2", "grade3", "grade4"]);
 
 export function validOfflineDate(value: string, now = new Date()) {
   const parsed = new Date(value);
@@ -168,6 +169,7 @@ async function syncProfileSettings(student: { id: string; arcadeCoins: number },
 function findLesson(lessonId: string) {
   const groups = [
     { level: "preschool", curricula: PRESCHOOL_CURRICULUM },
+    { level: "kindergarten", curricula: KINDERGARTEN_CURRICULUM },
     { level: "grade1", curricula: GRADE1_CURRICULUM },
     { level: "grade2", curricula: GRADE2_CURRICULUM },
     { level: "grade3", curricula: CURRICULUM },

@@ -8,6 +8,7 @@ import { ArrowLeft, Zap, CheckCircle2, Unlock, Trophy } from "lucide-react";
 import type { Problem } from "@/lib/types";
 import { CURRICULUM } from "@/lib/curriculum";
 import { PRESCHOOL_CURRICULUM, findPsDomain } from "@/lib/preschool";
+import { KINDERGARTEN_CURRICULUM, findKDomain } from "@/lib/kindergarten";
 import { GRADE1_CURRICULUM, findG1Domain } from "@/lib/grade1";
 import { GRADE2_CURRICULUM, findG2Domain } from "@/lib/grade2";
 import { GRADE4_CURRICULUM, findG4Domain } from "@/lib/grade4";
@@ -26,7 +27,7 @@ export function PlacementView({ domainId }: { domainId: string }) {
   const soundOn = useGameStore((s) => s.soundOn);
   const level = useGameStore((s) => s.level);
 
-  const domain = CURRICULUM.find((d) => d.id === domainId) ?? findPsDomain(domainId) ?? findG1Domain(domainId) ?? findG2Domain(domainId) ?? findG4Domain(domainId);
+  const domain = CURRICULUM.find((d) => d.id === domainId) ?? findPsDomain(domainId) ?? findKDomain(domainId) ?? findG1Domain(domainId) ?? findG2Domain(domainId) ?? findG4Domain(domainId);
   const isPs = !!findPsDomain(domainId);
 
   // Generate 3 questions, one from 3 different lessons in the domain.
@@ -59,7 +60,7 @@ export function PlacementView({ domainId }: { domainId: string }) {
         emoji="⚡"
         problems={problems}
         soundOn={soundOn}
-        preschool={isPs || level === "preschool" || level === "grade1"}
+        preschool={isPs || level === "preschool" || level === "kindergarten" || level === "grade1"}
         onExit={() => setView({ name: "domain", domainId })}
         onFinish={async ({ correct, total }) => {
           const score = Math.round((correct / total) * 100);

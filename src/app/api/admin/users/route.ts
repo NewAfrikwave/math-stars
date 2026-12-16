@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { ALL_LESSONS, CURRICULUM, isLessonAvailable } from "@/lib/curriculum";
 import { PRESCHOOL_CURRICULUM, PRESCHOOL_LESSON_IDS, psIsLessonAvailable } from "@/lib/preschool";
+import { KINDERGARTEN_CURRICULUM, KINDERGARTEN_LESSON_IDS, isLessonAvailable as isKLessonAvailable } from "@/lib/kindergarten";
 import { GRADE1_CURRICULUM, GRADE1_LESSON_IDS, isLessonAvailable as isG1LessonAvailable } from "@/lib/grade1";
 import { GRADE2_CURRICULUM, GRADE2_LESSON_IDS, isLessonAvailable as isG2LessonAvailable } from "@/lib/grade2";
 import { GRADE4_CURRICULUM, GRADE4_LESSON_IDS, isLessonAvailable as isG4LessonAvailable } from "@/lib/grade4";
@@ -35,7 +36,7 @@ export async function GET(req: Request) {
       totalStars,
       streak: s.streak,
       completedLessons: completed,
-      totalLessons: ALL_LESSONS.length + PRESCHOOL_LESSON_IDS.length + GRADE1_LESSON_IDS.length + GRADE2_LESSON_IDS.length + GRADE4_LESSON_IDS.length,
+      totalLessons: ALL_LESSONS.length + PRESCHOOL_LESSON_IDS.length + KINDERGARTEN_LESSON_IDS.length + GRADE1_LESSON_IDS.length + GRADE2_LESSON_IDS.length + GRADE4_LESSON_IDS.length,
       avgScore,
       lastPlayedAt: s.lastPlayedAt?.toISOString() ?? null,
       createdAt: s.createdAt.toISOString(),
@@ -88,6 +89,12 @@ export async function POST(req: Request) {
         data: { studentId: profileId, lessonId: id, status: available ? "available" : "locked", stars: 0, bestScore: 0, attempts: 0, lastScore: 0 },
       });
     }
+    for (const id of KINDERGARTEN_LESSON_IDS) {
+      const available = isKLessonAvailable(id, isCompleted);
+      await db.lessonProgress.create({
+        data: { studentId: profileId, lessonId: id, status: available ? "available" : "locked", stars: 0, bestScore: 0, attempts: 0, lastScore: 0 },
+      });
+    }
     for (const id of GRADE1_LESSON_IDS) {
       const available = isG1LessonAvailable(id, isCompleted);
       await db.lessonProgress.create({
@@ -115,7 +122,7 @@ export async function POST(req: Request) {
   }
 
   if (action === "change-level") {
-    const allowed = ["preschool", "grade1", "grade2", "grade3", "grade4"];
+    const allowed = ["preschool", "kindergarten", "grade1", "grade2", "grade3", "grade4"];
     const level = allowed.includes(body.level) ? body.level : "grade3";
     await db.student.update({ where: { id: profileId }, data: { level } });
     return NextResponse.json({ ok: true, message: `Level changed to ${level}` });

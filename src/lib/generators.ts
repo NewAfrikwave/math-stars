@@ -1,3 +1,4 @@
+import { generateKindergartenProblems } from "@/lib/kindergarten";
 import type { Problem, ProblemVisual, ShapeKind, Difficulty, GenContext } from "@/lib/types";
 import type { Lesson } from "@/lib/types";
 import { generatePreschoolProblems } from "@/lib/preschool-generators";
@@ -1030,6 +1031,7 @@ export function generateProblems(
   if (lesson.id.startsWith("ps-")) {
     return generatePreschoolProblems(lesson, count, ctx);
   }
+  if (lesson.id.startsWith("k-")) return generateKindergartenProblems(lesson,count);
   // 1st grade lessons
   if (lesson.id.startsWith("g1-")) {
     return generateGrade1Problems(lesson, count, ctx);

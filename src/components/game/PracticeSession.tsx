@@ -220,7 +220,7 @@ export function PracticeSession({
         onCheckpoint={saveCheckpoint}
         onRestart={restartPractice}
         soundOn={soundOn}
-        preschool={lessonId.startsWith("ps-") || lessonId.startsWith("g1-")}
+        preschool={lessonId.startsWith("ps-") || lessonId.startsWith("k-") || lessonId.startsWith("g1-")}
         onExit={() => setView({ name: "lesson", lessonId })}
         onFinish={finishAttempt}
       />

@@ -25,6 +25,7 @@ export async function POST(req: Request) {
   const scope = familyScope(session);
   const level: Level =
     body.level === "preschool" ? "preschool" :
+    body.level === "kindergarten" ? "kindergarten" :
     body.level === "grade1" ? "grade1" :
     body.level === "grade2" ? "grade2" :
     body.level === "grade4" ? "grade4" :

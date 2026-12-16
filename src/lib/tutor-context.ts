@@ -2,6 +2,7 @@ import type { Level } from "@/lib/types";
 
 const LEARNER_CONTEXT: Record<Level, string> = {
   preschool: "a preschool learner, usually age 3 to 5. Use one short step at a time, counting to 10, shapes, pictures, and playful concrete examples",
+  kindergarten: "a kindergarten learner, usually age 5 to 6. Use everyday objects, one move at a time, and simple questions about counting, shapes or making ten",
   grade1: "a US 1st-grade learner, usually age 6 to 7. Use short steps, numbers within the lesson range, and concrete objects they can count",
   grade2: "a US 2nd-grade learner, usually age 7 to 8. Use clear two-step explanations, place-value language, and familiar visual examples",
   grade3: "a US 3rd-grade learner, usually age 8 to 9. Support multiplication, division, fractions, place value, measurement, and geometry with age-appropriate examples",

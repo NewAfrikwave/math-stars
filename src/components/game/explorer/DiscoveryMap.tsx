@@ -38,7 +38,7 @@ export function DiscoveryMap({entries,day,level,finished,go,play,books,room,post
   const sound=useGameStore(state=>state.soundOn);
   const {stops,next,completed}=pathProgress(level,entries,day);
   const crown=characterRewards(entries,0).crown;
-  const early=level==="preschool" || level==="grade1";
+  const early=level==="preschool" || level==="kindergarten" || level==="grade1";
   const topic=(id:Trail)=>id==="build"?skills[builderSkill(level)][0]:id==="round" && level==="grade4"?skills.hundreds[0]:library[id][2];
   const title=next?trails[next.trail][0]:"Path complete!";
   const note=next?topic(next.trail):crown.available?"You finished all three stops. Try on your Trail crown in your room!":"You finished all three stops. Visit your explorer room!";

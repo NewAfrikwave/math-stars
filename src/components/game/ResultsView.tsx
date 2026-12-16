@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { findLesson, CURRICULUM, ALL_LESSONS } from "@/lib/curriculum";
 import { findPsLesson, PRESCHOOL_LESSON_IDS } from "@/lib/preschool";
+import { KINDERGARTEN_LESSON_IDS, findKLesson } from "@/lib/kindergarten";
 import { GRADE1_LESSON_IDS, findG1Lesson } from "@/lib/grade1";
 import { GRADE2_LESSON_IDS, findG2Lesson } from "@/lib/grade2";
 import { GRADE4_LESSON_IDS, findG4Lesson } from "@/lib/grade4";
@@ -40,7 +41,7 @@ export function ResultsView({
   correct: number;
   total: number;
 }) {
-  const found = findLesson(lessonId) ?? findPsLesson(lessonId) ?? findG1Lesson(lessonId) ?? findG2Lesson(lessonId) ?? findG4Lesson(lessonId);
+  const found = findLesson(lessonId) ?? findPsLesson(lessonId) ?? findKLesson(lessonId) ?? findG1Lesson(lessonId) ?? findG2Lesson(lessonId) ?? findG4Lesson(lessonId);
   const setView = useGameStore((s) => s.setView);
   const lastEarned = useGameStore((s) => s.lastEarnedAchievements);
   const reward = useGameStore((s) => s.reward);
@@ -55,13 +56,14 @@ export function ResultsView({
   // find the next lesson in the same level's order
   const orderedIds =
     lessonId.startsWith("ps-") ? PRESCHOOL_LESSON_IDS :
+    lessonId.startsWith("k-") ? KINDERGARTEN_LESSON_IDS :
     lessonId.startsWith("g1-") ? GRADE1_LESSON_IDS :
     lessonId.startsWith("g2-") ? GRADE2_LESSON_IDS :
     lessonId.startsWith("g4-") ? GRADE4_LESSON_IDS :
     ALL_LESSONS.map((fl) => fl.lessonId);
   const curIdx = orderedIds.indexOf(lessonId);
   const nextId = curIdx >= 0 && curIdx < orderedIds.length - 1 ? orderedIds[curIdx + 1] : null;
-  const nextLesson = nextId ? (findLesson(nextId) ?? findPsLesson(nextId) ?? findG1Lesson(nextId) ?? findG2Lesson(nextId) ?? findG4Lesson(nextId)) : null;
+  const nextLesson = nextId ? (findLesson(nextId) ?? findPsLesson(nextId) ?? findKLesson(nextId) ?? findG1Lesson(nextId) ?? findG2Lesson(nextId) ?? findG4Lesson(nextId)) : null;
   const nextDomain = nextLesson?.domain ?? found?.domain;
 
   const earnedDetails = lastEarned

@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { getStudentForRequest } from "@/lib/student";
 import { CURRICULUM, isLessonAvailable } from "@/lib/curriculum";
 import { PRESCHOOL_CURRICULUM, psIsLessonAvailable, findPsDomain } from "@/lib/preschool";
+import { KINDERGARTEN_CURRICULUM, isLessonAvailable as isKLessonAvailable, findKDomain } from "@/lib/kindergarten";
 import { GRADE1_CURRICULUM, isLessonAvailable as isG1LessonAvailable, findG1Domain } from "@/lib/grade1";
 import { GRADE2_CURRICULUM, isLessonAvailable as isG2LessonAvailable, findG2Domain } from "@/lib/grade2";
 import { GRADE4_CURRICULUM, isLessonAvailable as isG4LessonAvailable, findG4Domain } from "@/lib/grade4";
@@ -29,7 +30,7 @@ export async function POST(req: Request) {
   const domain =
     CURRICULUM.find((d) => d.id === domainId)
     ?? findPsDomain(domainId)
-    ?? findG1Domain(domainId)
+    ?? findKDomain(domainId) ?? findG1Domain(domainId)
     ?? findG2Domain(domainId)
     ?? findG4Domain(domainId);
   if (!domain) {
@@ -38,6 +39,7 @@ export async function POST(req: Request) {
   // Determine which availability helper to use based on the domain's curriculum.
   const avail =
     !!findPsDomain(domainId) ? psIsLessonAvailable :
+    !!findKDomain(domainId) ? isKLessonAvailable :
     !!findG1Domain(domainId) ? isG1LessonAvailable :
     !!findG2Domain(domainId) ? isG2LessonAvailable :
     !!findG4Domain(domainId) ? isG4LessonAvailable :

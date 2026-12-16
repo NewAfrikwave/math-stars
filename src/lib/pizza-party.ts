@@ -66,7 +66,7 @@ export function pizzaExplanation(p: PizzaChallenge, correct: boolean) {
 export function makePizzaChallenge(level: Level, index: number, rng: () => number) {
   const pick = <T,>(items: T[]): T => items[Math.min(items.length - 1, Math.max(0, Math.floor(rng() * items.length)))];
   const base: PizzaChallenge = { version: 1, mode: "share", slices: 4, plates: 2, numerator: 1, denominator: 2, secondNumerator: 0, operation: "take" };
-  if (level === "preschool") return { ...base, slices: pick([2, 4, 6]) };
+  if ((level === "preschool" || level === "kindergarten")) return { ...base, slices: pick([2, 4, 6]) };
   if (level === "grade1") {
     const plates = index % 2 === 0 ? 2 : 3;
     return { ...base, plates, slices: plates * pick([1, 2, 3]) };

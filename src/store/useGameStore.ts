@@ -17,6 +17,7 @@ import {
   findPsLesson,
   psIsLessonAvailable,
 } from "@/lib/preschool";
+import * as K from "@/lib/kindergarten";
 import * as G1 from "@/lib/grade1";
 import * as G2 from "@/lib/grade2";
 import * as G4 from "@/lib/grade4";
@@ -165,6 +166,14 @@ function initialProgress(): Record<string, LessonProgressState> {
     };
   }
   // grade 1 lessons
+  for (const id of K.KINDERGARTEN_LESSON_IDS) {
+    const available = K.isLessonAvailable(id, () => false);
+    map[id] = {
+      lessonId: id,
+      status: available ? "available" : "locked",
+      stars: 0, bestScore: 0, attempts: 0, lastScore: 0, completedAt: null,
+    };
+  }
   for (const id of G1.GRADE1_LESSON_IDS) {
     const available = G1.isLessonAvailable(id, () => false);
     map[id] = {
@@ -210,6 +219,14 @@ function recomputeStatuses(progress: Record<string, LessonProgressState>) {
     if (!p) continue;
     if (p.status === "completed") continue;
     if (psIsLessonAvailable(id, isCompleted) && p.status === "locked") {
+      p.status = "available";
+    }
+  }
+  for (const id of K.KINDERGARTEN_LESSON_IDS) {
+    const p = progress[id];
+    if (!p) continue;
+    if (p.status === "completed") continue;
+    if (K.isLessonAvailable(id, isCompleted) && p.status === "locked") {
       p.status = "available";
     }
   }
@@ -446,7 +463,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         (l) => progress[l.id]?.status === "completed"
       ).length;
     }
-    for (const domain of G1.GRADE1_CURRICULUM) {
+    for (const domain of [...K.KINDERGARTEN_CURRICULUM, ...G1.GRADE1_CURRICULUM]) {
       domainCompletion[domain.id] = domain.lessons.filter(
         (l) => progress[l.id]?.status === "completed"
       ).length;
@@ -481,7 +498,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     // Detect domain completion: did finishing this lesson just complete a
     // whole domain? Compare before/after counts for the lesson's domain.
     let domainCompleted: { domainId: string; domainTitle: string } | null = null;
-    const allDomains = [...CURRICULUM, ...PRESCHOOL_CURRICULUM, ...G1.GRADE1_CURRICULUM, ...G2.GRADE2_CURRICULUM, ...G4.GRADE4_CURRICULUM];
+    const allDomains = [...CURRICULUM, ...PRESCHOOL_CURRICULUM, ...K.KINDERGARTEN_CURRICULUM, ...G1.GRADE1_CURRICULUM, ...G2.GRADE2_CURRICULUM, ...G4.GRADE4_CURRICULUM];
     for (const d of allDomains) {
       if (!d.lessons.some((l) => l.id === lessonId)) continue;
       const beforeCount = d.lessons.filter(
@@ -572,6 +589,7 @@ export function useOverallProgress() {
       let total: number;
       switch (s.level) {
         case "preschool": ids = PRESCHOOL_LESSON_IDS; total = PRESCHOOL_TOTAL_LESSONS; break;
+        case "kindergarten": ids = K.KINDERGARTEN_LESSON_IDS; total = K.KINDERGARTEN_LESSON_IDS.length; break;
         case "grade1": ids = G1.GRADE1_LESSON_IDS; total = G1.GRADE1_LESSON_IDS.length; break;
         case "grade2": ids = G2.GRADE2_LESSON_IDS; total = G2.GRADE2_LESSON_IDS.length; break;
         case "grade4": ids = G4.GRADE4_LESSON_IDS; total = G4.GRADE4_LESSON_IDS.length; break;
@@ -602,6 +620,7 @@ export function useProgressSignature() {
     let ids: string[];
     switch (s.level) {
       case "preschool": ids = PRESCHOOL_LESSON_IDS; break;
+      case "kindergarten": ids = K.KINDERGARTEN_LESSON_IDS; break;
       case "grade1": ids = G1.GRADE1_LESSON_IDS; break;
       case "grade2": ids = G2.GRADE2_LESSON_IDS; break;
       case "grade4": ids = G4.GRADE4_LESSON_IDS; break;
@@ -620,7 +639,7 @@ export function useProgressSignature() {
 export function findLessonAny(lessonId: string) {
   return findLesson(lessonId)
     ?? findPsLesson(lessonId)
-    ?? G1.findG1Lesson(lessonId)
+    ?? K.findKLesson(lessonId) ?? G1.findG1Lesson(lessonId)
     ?? G2.findG2Lesson(lessonId)
     ?? G4.findG4Lesson(lessonId);
 }
