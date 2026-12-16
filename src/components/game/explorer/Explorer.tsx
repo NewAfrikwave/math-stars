@@ -3,12 +3,14 @@
 import { AnswerCheer } from "@/components/game/AnswerCheer";
 import { useEffect,useRef,useState,type CSSProperties,type ReactNode } from "react";
 import { useGameStore } from "@/store/useGameStore";
-import { dailyPath,dayKey,trails,type Trail,type Journal } from "@/lib/explorer";
+import { trails,type Trail,type Journal } from "@/lib/explorer";
 import { lessons } from "@/lib/school-practice";
 import { ToyWorld } from "../workshop/ToyWorld";
 import { activityFor,stickers } from "../workshop/Adventure";
 import { SpeakButton } from "../SpeakButton";
-import { record,useJournal } from "./journal";
+import { DiscoveryMap } from "./DiscoveryMap";
+import { BuilderBoard } from "./BuilderBoard";
+import { record,useJournal,usePracticeDay } from "./journal";
 import { DiscoveryGame } from "./DiscoveryGame";
 import {discoveries,type Discovery} from "@/lib/discovery-games";
 import { TradingPost } from "./TradingPost";
@@ -31,40 +33,33 @@ function Hub({profile,level,start,room,books}:{profile:string;level:string;start
   const [inPost,setPost]=useState(false);
   const [inRoom,setRoom]=useState(room);
   const [inBooks,setBooks]=useState(books);
-  const [day,setDay]=useState(()=>dayKey());
-  useEffect(()=>{const timer=setInterval(()=>setDay(dayKey()),30000);return ()=>clearInterval(timer);},[]);
-  const path=dailyPath(level,entries,day);
+  const day=usePracticeDay();
   const [finished,setFinished]=useState<Trail|null>(null);
   const go=(t:Trail)=>{setTrail(t);setFinished(null);};
-  const back=()=>{if(mission || trail || inRoom || finished || inBooks || inPost){setMission(null);setPost(false);setBooks(false);setTrail(undefined);setRoom(false);setFinished(null);}else home({name:"home"});};
-  const controls=["Warm up","Stretch a skill","Read and discover"];
-  return <main className={s.page}>
-    <button className={s.back} onClick={back}>{mission||trail||inRoom||finished||inBooks||inPost?"Back to my path":"Back to home"}</button>
+  const back=()=>{if(mission || trail || inRoom || inBooks || inPost){setMission(null);setPost(false);setBooks(false);setTrail(undefined);setRoom(false);setFinished(null);}else home({name:"home"});};
+  const onMap=!(mission||trail||inRoom||inBooks||inPost);
+  const top=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    window.scrollTo(0,0);
+    top.current?.focus({preventScroll:true});
+  },[mission,trail,inRoom,inBooks,inPost,ready]);
+  return <div ref={top} tabIndex={-1} className={onMap?s.mapPage:s.page}>
+    <button className={s.back} onClick={back}>{!onMap?"Back to my path":"Back to home"}</button>
     {!ready?<section className={s.card} role="status">Opening your explorer notebook…</section>:
       mission?<DiscoveryGame key={[profile,day,level,mission].join("/")} game={mission} profile={profile} day={day} level={level} entries={entries} onRoom={()=>{setMission(null);setRoom(true);}}/>:
       inPost?<TradingPost key={profile+day+level} profile={profile} day={day} level={level} entries={entries} onRoom={()=>{setPost(false);setRoom(true);}}/>:
       inBooks?<Bookshelf profile={profile} entries={entries} openActivity={t=>{setBooks(false);go(t);}}/>:
       inRoom?<Room profile={profile} entries={entries} onFind={()=>setRoom(false)} onTrade={()=>setPost(true)}/>:
-      trail?<TrailGame key={day+trail} day={day} level={level} trail={trail} profile={profile} entries={entries} finish={()=>{
+      trail?<TrailGame key={day+level+trail} day={day} level={level} trail={trail} profile={profile} entries={entries} finish={()=>{
         void record(profile,[["finish/"+day+"/"+trail,"done"],["stamp/"+trail,"earned"]]);
         setFinished(trail);setTrail(undefined);
       }}/>:
-      <>
-        <header className={s.banner}><span className={s.tag}>Today’s discovery path</span><h1>Three little adventures</h1>
-          <p>Start with a warm-up, stretch a skill, then explore a story or experiment.</p></header>
-        {finished && <section className={s.card} role="status"><h2>{trails[finished][1]} Sticker earned: {trails[finished][0]}!</h2>
-          <button className={s.main} onClick={()=>setRoom(true)}>Put it in my room</button></section>}
-        <div className={s.grid}>{path.map((t,i)=><button className={s.stop} key={t} onClick={()=>go(t)}><span aria-hidden="true">{trails[t][1]}</span><small>{controls[i]}</small>{trails[t][0]}<small>{entries["finish/"+day+"/"+t]?"✓ Finished · play again":"Start or continue"}</small></button>)}</div>
-        <section className={s.card}><h2>Choose your own adventure</h2><div className={s.choices}>
-          {(Object.keys(trails) as Trail[]).filter(t=>level!=="preschool"&&level!=="grade1" || !["trade","round","groups"].includes(t)).map(t=><button className={s.choice} key={t} onClick={()=>go(t)}>{trails[t][1]} {trails[t][0]}</button>)}
-          {(Object.keys(discoveries) as Discovery[]).map(id=><button className={s.choice} key={id} onClick={()=>setMission(id)}>{discoveries[id].icon} {discoveries[id].title}</button>)}
-          <button className={s.main} onClick={()=>setPost(true)}>🐚 Pip’s Trading Post</button>
-          <button className={s.choice} onClick={()=>setBooks(true)}>Open my bookshelf</button>
-          <button className={s.main} onClick={()=>setRoom(true)}>Visit my explorer room</button></div></section>
-      </>}
+      <DiscoveryMap day={day} entries={entries} finished={finished} level={level} go={go}
+        room={()=>setRoom(true)} books={()=>setBooks(true)} post={()=>setPost(true)} play={setMission}/>}
+
     {status==="waiting" && <p className={s.note} role="status">Family sync is pending. <button onClick={()=>void refresh()}>Try sync again</button></p>}
     {status==="device" && <p role="status">Device storage is unavailable. Keep this page open until your work syncs.</p>}
-  </main>;
+  </div>;
 }
 function TrailGame({profile,trail,day,level,entries,finish}:{profile:string;trail:Trail;day:string;level:string;entries:Journal;finish:()=>void}) {
   const dayNumber=Math.floor(Date.parse(day+"T12:00:00Z")/86400000);
@@ -77,14 +72,14 @@ function TrailGame({profile,trail,day,level,entries,finish}:{profile:string;trai
   });
   const [fresh,setFresh]=useState(false);
   const [neededHelp,setNeededHelp]=useState(false);
-  const variant=stages(trail,level,seed+1)[index];
+  const variant=stages(trail,level,seed+(trail==="build"?5:1))[index];
   const stage=fresh?variant:steps[index];
   const followUp=!fresh && neededHelp && !stage.guided && !stage.evidence && stage.skill!=="sequence"
     && (variant.answer!==stage.answer || variant.prompt!==stage.prompt);
   const aid="aid/"+day+"/"+trail+"/"+index;
   return <><header className={s.banner}><span className={s.tag}>Step {index+1} of {steps.length}</span><h1>{trails[trail][0]}</h1></header>
     <Challenge key={index+":"+fresh} stage={stage} seed={seed+index} previousHelp={!fresh && entries[aid]?.value==="yes"} assist={()=>void record(profile,[[aid,"yes"],["skill/"+day+"/"+stage.skill+"/hint","seen"]])}
-      solved={help=>{setNeededHelp(help);void record(profile,[["skill/"+day+"/"+stage.skill+"/"+(help?"helped":"solo"),"seen"]]);}}
+      solved={help=>{setNeededHelp(help);void record(profile,[["skill/"+day+"/"+stage.skill+"/"+(stage.guided?"guided":help?"helped":"solo"),"seen"]]);}}
       practiceAgain={followUp}
       next={()=>{
         if(followUp) {
@@ -102,6 +97,18 @@ function Challenge({stage,seed,previousHelp,practiceAgain,assist,solved,next,las
   const [scaffold,setScaffold]=useState(false);
   const [message,setMessage]=useState<ReactNode>("");
   const audio=useRef<HTMLAudioElement>(null);
+  const nextButton=useRef<HTMLButtonElement>(null);
+  useEffect(()=>{
+    if(ok) {
+      nextButton.current?.focus({preventScroll:true});
+      nextButton.current?.scrollIntoView({block:"nearest"});
+    }
+  },[ok]);
+  const question=useRef<HTMLHeadingElement>(null);
+  useEffect(()=>{
+    window.scrollTo(0,0);
+    question.current?.focus({preventScroll:true});
+  },[]);
   const choices=stage.choices??[];
   const offset=(seed+1)%Math.max(1,choices.length);
   const ordered=stage.evidence?choices:[...choices.slice(offset),...choices.slice(0,offset)];
@@ -109,7 +116,10 @@ function Challenge({stage,seed,previousHelp,practiceAgain,assist,solved,next,las
   function answer(value:string) {
     if(ok) return;
     if(value.trim()===stage.answer){setOk(true);setMessage(stage.success);solved(hint);}
-    else {help();setMessage("Let’s try that step again. "+stage.clue);}
+    else {
+      help();
+      if(!stage.build) setMessage("Let’s try that step again.");
+    }
   }
   function point(i:number) {
     if(ok || points.includes(i)) return;
@@ -117,7 +127,7 @@ function Challenge({stage,seed,previousHelp,practiceAgain,assist,solved,next,las
     if(chosen.length===stage.points) answer(String(chosen.length));
   }
   return <section className={s.card}>
-    <h2>{stage.prompt}</h2>
+    <h2 ref={question} tabIndex={-1}>{stage.prompt}</h2>
     {sound && <SpeakButton text={stage.prompt} label="Hear the question"/>}
     {stage.sounds && <div className={s.passage}><p aria-label={"Letters "+stage.sounds.split("").join(", ")}><strong>{stage.sounds.split("").join("　")}</strong></p>
       <audio ref={audio} src={"/explorer/"+stage.sounds+".mp3"} preload="none"/>
@@ -128,13 +138,13 @@ function Challenge({stage,seed,previousHelp,practiceAgain,assist,solved,next,las
     {stage.scene && (models?<ToyWorld world={stage.scene.world} model={ok&&stage.scene.after?stage.scene.after:stage.scene.model} active={!ok} spinKey={ok?1:0}
       pointMode={stage.point} touched={points} description={ok?stage.success:stage.scene.description}
       onPick={stage.point?point:stage.scene.world==="blocks"&&choices.length?i=>answer(["Hundreds","Tens","Ones"][i]):stage.scene.world==="river"&&choices.length?i=>answer(choices[i]):undefined}/>:<p className={s.passage}>{ok?stage.success:stage.scene.description}</p>)}
-    {stage.point?<div className={s.choices}>{Array.from({length:stage.points!},(_,i)=><button className={s.choice} key={i} disabled={ok} aria-pressed={points.includes(i)} onClick={()=>point(i)}>{stage.point==="baskets"?"Basket":"Apple"} {i+1} {points.includes(i)?"✓":""}</button>)}</div>:
+    {stage.build?<BuilderBoard model={stage.build} guided={!!stage.guided} solved={ok} onCheck={answer}/>:stage.point?<div className={s.choices}>{Array.from({length:stage.points!},(_,i)=><button className={s.choice} key={i} disabled={ok} aria-pressed={points.includes(i)} onClick={()=>point(i)}>{stage.point==="baskets"?"Basket":"Apple"} {i+1} {points.includes(i)?"✓":""}</button>)}</div>:
       choices.length?<div className={stage.evidence?s.proof:s.choices}>{ordered.map(item=><button className={s.choice} key={item} disabled={ok} onClick={()=>answer(item)}>{item}</button>)}</div>:
       <form className={s.choices} onSubmit={e=>{e.preventDefault();if(entry.trim())answer(entry);}}><input aria-label="My answer" className={s.input} inputMode="numeric" autoComplete="off" value={entry} disabled={ok} onChange={e=>setEntry(e.target.value)}/><button className={s.main} disabled={ok || !entry.trim()}>Check</button></form>}
     {!ok && !hint && <button className={s.back} onClick={help}>Give me a clue</button>}
     {hint&&!ok&&<div className={s.feedback}><p>{stage.clue}</p>{stage.scaffold&&!scaffold&&<><strong>{stage.scaffold.prompt}</strong><div className={s.choices}>
       {stage.scaffold.choices.map(c=><button className={s.choice} key={c} onClick={()=>{const right=c===stage.scaffold!.answer;setScaffold(right);setMessage(right?<AnswerCheer turn={seed}>Use that step to try the original question.</AnswerCheer>:"Count again with Pip’s clue.");}}>{c}</button>)}</div></>}</div>}
-    <p role="status">{ok ? <AnswerCheer turn={seed}>{message}</AnswerCheer> : message}</p>{ok && <button className={s.main} onClick={next}>{practiceAgain?"Try a fresh example":last?"Collect my sticker":"Next step"}</button>}
+    <p role="status">{ok ? <AnswerCheer turn={seed}>{message}</AnswerCheer> : message}</p>{ok && <button ref={nextButton} className={s.main} onClick={next}>{practiceAgain?"Try a fresh example":last?"Collect my sticker":"Next step"}</button>}
   </section>;
 }
 function stamp(id:string):readonly [string,string] {

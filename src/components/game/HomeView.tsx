@@ -11,6 +11,8 @@ import { GRADE4_CURRICULUM } from "@/lib/grade4";
 import { chooseNextMission } from "@/lib/next-mission";
 import { clearOfflineDeviceData } from "@/lib/offline/database";
 import { useGameStore, useOverallProgress } from "@/store/useGameStore";
+import { pathProgress, trails } from "@/lib/explorer";
+import { usePracticeDay, useJournal } from "./explorer/journal";
 import { HomeCharacter } from "./explorer/CharacterStudio";
 import styles from "../HomeWorld.module.css";
 
@@ -81,10 +83,10 @@ export function HomeView() {
         </div>
         <Image src="/pip-explorer.webp" width={900} height={1350} alt="" sizes="(max-width: 650px) 100px, 230px" className={styles.missionPip}/>
       </section>
+      {profile && <DailyMapLink key={profile} profile={profile} level={level}/>}
       <section className={styles.section}>
         <h2>Choose an adventure</h2>
         <div className={styles.hubCards}>
-          <WorldCard title="My discovery path" art="/journey-daily-mission-v2.webp" note="Three short stops picked for you" action={() => setView({name:"explorer"})}/>
           <WorldCard title="Reading & phonics" art="/journey-activity.webp" note="Read little books, blend sounds and find story clues" action={() => setView({name:"explorer",books:true})}/>
           <button className={styles.gameCard} onClick={() => setView({name:"explorer",room:true})}>
             {profile && <HomeCharacter key={profile} profile={profile}/>}
@@ -146,3 +148,19 @@ function Kit({ icon, label, action }: {icon:ReactNode; label:string; action:()=>
   return <button onClick={action}>{icon}{label}</button>;
 }
 
+
+
+function DailyMapLink({profile,level}:{profile:string;level:string}) {
+  const {entries,ready}=useJournal(profile);
+  const day=usePracticeDay();
+  const setView=useGameStore(state=>state.setView);
+  const {completed,next,stops}=pathProgress(level,entries,day);
+  return <button className={styles.dailyPath} onClick={()=>setView({name:"explorer"})}>
+    <Image alt="" src="/landing-hero-world-v2.webp" width={260} height={150} sizes="150px"/>
+    <span><strong>My discovery path</strong>
+      {ready && next?(next.started?"Continue with ":"Up next · ")+trails[next.trail][0]:ready?"All three stops complete!":"Three adventures for today"}</span>
+    {ready && <span className={styles.pathStars}>{stops.map(stop=>
+      <Star key={stop.trail} aria-hidden="true" fill={stop.done?"#ffca40":"none"}/>)}{completed} of 3</span>}
+    <ChevronRight aria-hidden="true"/>
+  </button>;
+}

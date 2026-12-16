@@ -97,9 +97,9 @@ export function TradingPost({profile, day, level, entries, onRoom}: Props) {
   function finish(answer: string) {
     if (done) return;
     if (step!=="counter" && answer.trim()!==correct) { hint(); return; }
-    const assisted = step==="counter" || helped || entries[prefix+step]?.value==="hint";
-    const result = assisted ? "helped" : "solo";
-    const marks: [string,string][] = [[prefix+step,step==="counter"?"guided":result],["skill/"+day+"/"+skill+"/"+result,"seen"]];
+    const assisted = helped || entries[prefix+step]?.value==="hint";
+    const result = step==="counter" ? "guided" : assisted ? "helped" : "solo";
+    const marks: [string,string][] = [[prefix+step,result],["skill/"+day+"/"+skill+"/"+result,"seen"]];
     if (index===lesson.steps.length-1) marks.push(["stamp/shell-post","earned"]);
     void record(profile,marks);
     setDone(true);

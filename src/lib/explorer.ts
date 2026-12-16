@@ -4,6 +4,7 @@ import { postGuides, validPostEntry } from "./trading-post";
 import { lessons } from "./school-practice";
 
 export const trails = {
+  build: ["Star builders", "🌟"],
   groups: ["Orchard detectives", "🍎"], trade: ["Block trading practice", "🧱"],
   round: ["River landings", "🦊"], count: ["Basket buddies", "🧺"],
   sum: ["Picnic partners", "🍐"], sounds: ["Sound studio", "🎵"],
@@ -11,13 +12,19 @@ export const trails = {
 } as const;
 export type Trail = keyof typeof trails;
 export const skills = {
+  five: ["Make five", "Put out three spoons. Ask how many more make five."],
+  ten: ["Find the missing part of ten", "Show six fingers. Count the fingers still folded down."],
+  twenty: ["Find missing parts within twenty", "Start at 13. Count on to 20 and explain how many more you needed."],
+  fraction: ["Build a fraction from equal parts", "Fold paper into fourths. Color three parts and name the fraction."],
+  equivalent: ["Find equivalent fractions", "Fold two matching strips into halves and fourths. Show how two fourths cover one half."],
   baskets: ["Count equal groups", "Point to each basket once."],
   each: ["Explain the size of a group", "Put a finger on one basket and count only its apples."],
   total: ["Explain the product", "Sweep a finger across every basket, counting by the group size."],
-  jumps: ["Subtract on a number line", "Start at the larger number and take back hundreds, tens, then ones."],
+  jumps: ["Subtract on a number line", "Start at the larger number. Jump back in chunks, from the largest place to the ones."],
   exchange: ["Trade one ten for ten ones", "Build 52. Exchange one ten and count the loose ones together."],
   remainder: ["Subtract after a trade", "After the trade, take away the tens and ones separately."],
   transfer: ["Regroup on a fresh subtraction problem", "Build 43 and take away 18. Ask what changed when a ten was traded."],
+  hundreds: ["Round to the nearest hundred", "Place 350 between 300 and 400. Explain what to do at the halfway point."],
   nearest: ["Round to the nearest ten", "Mark the two neighboring tens and count the distance to each."],
   counting: ["Count objects one at a time", "Touch each object as you say its number."],
   taking: ["Take away shells and find how many remain", "Count out five objects. Give two away and count what is left."],
@@ -31,7 +38,8 @@ export const skills = {
 } as const;
 export type Skill = keyof typeof skills;
 export const trailSkills: Record<Trail, Skill[]> = {
-  groups:["baskets","each","total"], trade:["jumps","exchange","remainder","transfer"], round:["nearest"],
+  build:["five","ten","twenty","fraction","equivalent"],
+  groups:["baskets","each","total"], trade:["jumps","exchange","remainder","transfer"], round:["nearest","hundreds"],
   count:["counting"], sum:["joining"], sounds:["decoding","meaning"], read:["idea","evidence","sequence"], field:["predict","evidence"]
 };
 export interface Entry { key: string; value: string; at: number }
@@ -70,7 +78,7 @@ export function validEntry(raw:unknown): raw is Entry {
   if(p[0]==="finish") return p.length===3 && has(trails,p[2]) && e.value==="done";
   if(p[0]==="aid") return p.length===4 && has(trails,p[2]) && /^[0-6]$/.test(p[3]) && ["yes","no"].includes(e.value);
   if(p[0]==="step") return p.length===4 && has(trails,p[2]) && /^[0-6]$/.test(p[3]) && e.value==="done";
-  return p[0]==="skill" && p.length===4 && !!skillInfo(p[2]) && ["hint","helped","solo"].includes(p[3]) && e.value==="seen";
+  return p[0]==="skill" && p.length===4 && !!skillInfo(p[2]) && ["hint","helped","solo","guided"].includes(p[3]) && e.value==="seen";
 }
 export function mergeJournal(base:Journal, entries:Entry[]):Journal {
   const next={...base};
@@ -85,32 +93,94 @@ export function outcomes(journal:Journal, before?:string, after?:string) {
   for(const e of Object.values(journal)) {
     const [type,day,id,kind]=e.key.split("/");
     if(type!=="skill" || (before && day>=before) || (after && day<after)) continue;
-    if(!latest[id] || latest[id].at<=e.at) latest[id]={kind,at:e.at};
+    const prev=latest[id];
+    // A demonstration should never erase evidence from an actual attempt.
+    if(prev && kind==="guided" && prev.kind!=="guided") continue;
+    if(!prev || (prev.kind==="guided" && kind!=="guided") || prev.at<e.at ||
+       (prev.at===e.at && kind>prev.kind)) latest[id]={kind,at:e.at};
   }
   return latest;
 }
+
+export function dayOffset(day:string, delta:number) {
+  const date=new Date(day+"T12:00:00Z");
+  date.setUTCDate(date.getUTCDate()+delta);
+  return date.toISOString().slice(0,10);
+}
+
+export function builderSkill(level:string):Skill {
+  switch(level) {
+    case "preschool": return "five";
+    case "grade1": return "ten";
+    case "grade2": return "twenty";
+    case "grade4": return "equivalent";
+    default: return "fraction";
+  }
+}
+
+const related:Partial<Record<Trail,string[]>>={
+  groups:["groups","facts"], trade:["subtract"], round:["round"], sum:["addition"],
+  sounds:["blend-1","blend-2","blend-3"], read:["ocean-words","reef","reef-sequence","caption"],
+  field:["motion-data","fair-test","pushes"]
+};
+
 export function dailyPath(level:string, journal:Journal, day:string):Trail[] {
   const early=level==="preschool" || level==="grade1";
-  const math:Trail[]=early?["count","sum"]:level==="grade2"?["sum","round","trade"]:["groups","trade","round"];
-  const prior=outcomes(journal,day);
-  const related:Partial<Record<Trail,string[]>>={
-    groups:["groups","facts"], trade:["subtract"], round:["round"], sum:["addition"],
-    sounds:["blend-1","blend-2","blend-3"], read:["ocean-words","reef","reef-sequence","caption"],
-    field:["motion-data","fair-test","pushes"]
-  };
-  function ranked(track:Trail,solo:boolean) {
-    const checks=Object.entries(prior).filter(([id,result])=>
-      (trailSkills[track].includes(id as Skill) || related[track]?.includes(id.split(".")[0])) &&
-      (result.kind==="solo")===solo);
-    return Math.max(0,...checks.map(([,result])=>result.at));
-  }
-  const weakest=[...math].sort((a,b)=>ranked(b,false)-ranked(a,false))[0];
-  const focus=ranked(weakest,false)>0?weakest:math[1];
-  const strength=math.filter(t=>t!==focus).sort((a,b)=>ranked(b,true)-ranked(a,true))[0];
+  const math:Trail[]=early?["count","build","sum"]:level==="grade2"?["build","round","trade","sum"]:["groups","build","round","trade"];
   const discovery:Trail[]=early?["sounds","read","field"]:["read","sounds","field"];
-  const dayIndex=Math.floor(Date.parse(day+"T12:00:00Z")/86400000);
-  const rotation=discovery[dayIndex%discovery.length];
-  const readingNeed=[...discovery].sort((a,b)=>ranked(b,false)-ranked(a,false))[0];
-  const extraPractice=dayIndex%2===0 && ranked(readingNeed,false)>0;
-  return [strength,focus,extraPractice?readingNeed:rotation];
+  // Only completed calendar days influence the plan, including when playing out of order.
+  const prior=Object.entries(outcomes(journal,day,dayOffset(day,-7)));
+  const index=Math.floor(Date.parse(day+"T12:00:00Z")/86400000);
+  function recent(track:Trail, independent:boolean) {
+    const ids=track==="build"?[builderSkill(level)]:trailSkills[track];
+    let time=0;
+    for(const [id,result] of prior) {
+      if(result.kind==="guided" || (result.kind==="solo")!==independent) continue;
+      if(ids.includes(id as Skill) || related[track]?.includes(id.split(".")[0])) time=Math.max(time,result.at);
+    }
+    return time;
+  }
+  function focusFor(pool:Trail[]) {
+    const weakest=[...pool].sort((a,b)=>recent(b,false)-recent(a,false))[0];
+    return recent(weakest,false)>0 ? weakest : pool[index%pool.length];
+  }
+  const focus=focusFor(math);
+  const others=math.filter(t=>t!==focus);
+  // Revisit a secure skill that has had time to rest. Rotate unseen skills too.
+  const rotated=others.slice(index%others.length).concat(others.slice(0,index%others.length));
+  const warm=rotated.sort((a,b)=>recent(a,false)-recent(b,false) || recent(a,true)-recent(b,true))[0];
+  return [warm,focus,index%2===0?focusFor(discovery):discovery[index%discovery.length]];
+}
+
+export function pathProgress(level:string, entries:Journal, day:string) {
+  const stops=dailyPath(level,entries,day).map(trail=>{
+    const done=!!entries["finish/"+day+"/"+trail];
+    const started=!!entries["step/"+day+"/"+trail+"/0"] || entries["aid/"+day+"/"+trail+"/0"]?.value==="yes";
+    return {trail,done,started};
+  });
+  const next=stops.find(stop=>!stop.done && stop.started) ?? stops.find(stop=>!stop.done);
+  return {stops,next,completed:stops.filter(stop=>stop.done).length};
+}
+
+export function independentAfterHelp(entries:Journal, today:string) {
+  const start=dayOffset(today,-6);
+  const recent=outcomes(entries,dayOffset(today,1),start);
+  const improved=new Set<string>();
+  for(const e of Object.values(entries)) {
+    const [kind,day,skill,result]=e.key.split("/");
+    if(kind!=="skill" || day<start || day>today || (result!=="helped" && result!=="hint")) continue;
+    if(recent[skill]?.kind==="solo" && recent[skill].at>e.at) improved.add(skill);
+  }
+  return improved;
+}
+
+export function practiceWeek(entries:Journal, today:string) {
+  const days=Array.from({length:7},(_,i)=>({date:dayOffset(today,i-6),activities:0}));
+  for(const key of Object.keys(entries)) {
+    const [kind,date]=key.split("/");
+    if(kind!=="finish") continue;
+    const slot=days.find(d=>d.date===date);
+    if(slot) slot.activities++;
+  }
+  return days;
 }
