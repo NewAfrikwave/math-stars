@@ -2,10 +2,10 @@ import type { Journal } from "./explorer";
 
 export const postSteps = ["counter", "order", "reading", "evidence"] as const;
 export type PostStep = (typeof postSteps)[number];
-const levels = ["preschool", "grade1", "grade2", "grade3", "grade4"];
+const levels = ["preschool", "kindergarten", "grade1", "grade2", "grade3", "grade4"];
 
 export function postLesson(level: string) {
-  const early = level === "preschool" || level === "grade1";
+  const early = level === "preschool" || level === "kindergarten" || level === "grade1";
   const small = level === "preschool";
   return {
     early, steps: early ? postSteps.slice(0, 3) : postSteps,

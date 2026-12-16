@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { getStudentForRequest } from "@/lib/student";
 import { findLesson } from "@/lib/curriculum";
 import { PRESCHOOL_CURRICULUM } from "@/lib/preschool";
+import { KINDERGARTEN_CURRICULUM } from "@/lib/kindergarten";
 import { GRADE1_CURRICULUM } from "@/lib/grade1";
 import { GRADE2_CURRICULUM } from "@/lib/grade2";
 import { GRADE4_CURRICULUM } from "@/lib/grade4";
@@ -127,6 +128,7 @@ function findLessonAny(lessonId: string) {
   if (grade3) return { level: "grade3", lesson: grade3 };
   const groups = [
     { level: "preschool", domains: PRESCHOOL_CURRICULUM },
+    { level: "kindergarten", domains: KINDERGARTEN_CURRICULUM },
     { level: "grade1", domains: GRADE1_CURRICULUM },
     { level: "grade2", domains: GRADE2_CURRICULUM },
     { level: "grade4", domains: GRADE4_CURRICULUM },

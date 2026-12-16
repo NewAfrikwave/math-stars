@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { findDomain } from "@/lib/curriculum";
 import { findPsDomain } from "@/lib/preschool";
+import { findKDomain } from "@/lib/kindergarten";
 import { findG1Domain } from "@/lib/grade1";
 import { findG2Domain } from "@/lib/grade2";
 import { findG4Domain } from "@/lib/grade4";
@@ -23,7 +24,7 @@ import { cn } from "@/lib/utils";
 import { FloatingSparkles, MascotMotion, ProgressTrail, springy, staggerContainer, staggerItem } from "@/components/game/MotionKit";
 
 export function DomainView({ domainId }: { domainId: string }) {
-  const domain = findDomain(domainId) ?? findPsDomain(domainId) ?? findG1Domain(domainId) ?? findG2Domain(domainId) ?? findG4Domain(domainId);
+  const domain = findDomain(domainId) ?? findPsDomain(domainId) ?? findKDomain(domainId) ?? findG1Domain(domainId) ?? findG2Domain(domainId) ?? findG4Domain(domainId);
   const setView = useGameStore((s) => s.setView);
   const progress = useGameStore((s) => s.progress);
 

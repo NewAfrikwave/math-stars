@@ -25,7 +25,7 @@ const wordBank=[
 ];
 export function stages(trail:Trail,level:string,seed:number):Stage[] {
   if(trail==="build") return builderStages(level,seed);
-  const early=level==="preschool" || level==="grade1";
+  const early=level==="preschool" || level==="kindergarten" || level==="grade1";
   const v=Math.abs(seed)%3;
   if(trail==="sounds") {
     const w=wordBank[v+(early?0:3)];

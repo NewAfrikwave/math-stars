@@ -125,7 +125,7 @@ export function pizzaSlicesEarned(completed: number, total: number) {
 }
 
 export function arcadeLevel(value: string): Level {
-  return (["preschool", "grade1", "grade2", "grade3", "grade4"] as string[]).includes(value)
+  return (["preschool", "kindergarten", "grade1", "grade2", "grade3", "grade4"] as string[]).includes(value)
     ? value as Level
     : "grade3";
 }
@@ -152,12 +152,12 @@ export function companionForCoins(companionId: string, coins: number) {
 }
 
 export function arcadeSkillForGame(gameKey: ArcadeGameKey, level: Level) {
-  if (gameKey === "star-sprint") return level === "preschool" ? "Counting" : "Addition & subtraction";
-  if (gameKey === "treasure-match") return level === "preschool" ? "Comparing numbers" : "Patterns & number sense";
-  if (gameKey === "rocket-builder") return level === "preschool" || level === "grade1" ? "Addition" : "Multiplication";
-  if (gameKey === "bubble-pop") return level === "preschool" ? "Number order" : "Number bonds & place value";
-  if (gameKey === "shape-safari") return level === "preschool" || level === "grade1" ? "Shapes" : "Geometry & measurement";
-  return level === "preschool" ? "Equal sharing" : "Fractions";
+  if (gameKey === "star-sprint") return (level === "preschool" || level === "kindergarten") ? "Counting" : "Addition & subtraction";
+  if (gameKey === "treasure-match") return (level === "preschool" || level === "kindergarten") ? "Comparing numbers" : "Patterns & number sense";
+  if (gameKey === "rocket-builder") return (level === "preschool" || level === "kindergarten") || level === "grade1" ? "Addition" : "Multiplication";
+  if (gameKey === "bubble-pop") return (level === "preschool" || level === "kindergarten") ? "Number order" : "Number bonds & place value";
+  if (gameKey === "shape-safari") return (level === "preschool" || level === "kindergarten") || level === "grade1" ? "Shapes" : "Geometry & measurement";
+  return (level === "preschool" || level === "kindergarten") ? "Equal sharing" : "Fractions";
 }
 
 export function summarizeArcadeSkills(runs: ArcadeRunSummaryInput[], level: Level): ArcadeSkillSummary[] {
@@ -239,7 +239,7 @@ function createQuestion(gameKey: ArcadeGameKey, level: Level, index: number, rng
     // Keep answer choices for older installed clients and previously saved rounds.
     return { ...choiceQuestion(`${gameKey}-${index}`, `${pizzaPrompt(pizza)} How many slices ${pizza.mode === "share" ? "per friend" : "on the plate"}?`, pizzaTarget(pizza), rng, pizzaInstruction(pizza)), pizza };
   }
-  if (level === "preschool") return preschoolQuestion(gameKey, index, rng);
+  if ((level === "preschool" || level === "kindergarten")) return preschoolQuestion(gameKey, index, rng);
   const ranges = level === "grade1"
     ? { max: 20, multiplier: 5 }
     : level === "grade2"

@@ -2,6 +2,7 @@ import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { ALL_LESSONS, CURRICULUM, isLessonAvailable } from "@/lib/curriculum";
 import { PRESCHOOL_CURRICULUM, PRESCHOOL_LESSON_IDS, psIsLessonAvailable } from "@/lib/preschool";
+import { KINDERGARTEN_CURRICULUM, KINDERGARTEN_LESSON_IDS, isLessonAvailable as isKLessonAvailable } from "@/lib/kindergarten";
 import { GRADE1_CURRICULUM, GRADE1_LESSON_IDS, isLessonAvailable as isG1LessonAvailable } from "@/lib/grade1";
 import { GRADE2_CURRICULUM, GRADE2_LESSON_IDS, isLessonAvailable as isG2LessonAvailable } from "@/lib/grade2";
 import { GRADE4_CURRICULUM, GRADE4_LESSON_IDS, isLessonAvailable as isG4LessonAvailable } from "@/lib/grade4";
@@ -84,6 +85,7 @@ export async function saveProgressAttempt(input: SaveInput) {
       });
       const completedBefore = (id: string) => currentRows.some((row) => row.lessonId === id && row.status === "completed");
       const availableByRules = input.level === "preschool" ? psIsLessonAvailable(input.lessonId, completedBefore)
+        : input.level === "kindergarten" ? isKLessonAvailable(input.lessonId, completedBefore)
         : input.level === "grade1" ? isG1LessonAvailable(input.lessonId, completedBefore)
         : input.level === "grade2" ? isG2LessonAvailable(input.lessonId, completedBefore)
         : input.level === "grade4" ? isG4LessonAvailable(input.lessonId, completedBefore)
@@ -128,6 +130,7 @@ export async function saveProgressAttempt(input: SaveInput) {
       };
       for (const item of ALL_LESSONS) await unlock(item.lessonId, isLessonAvailable(item.lessonId, isCompletedDb));
       for (const id of PRESCHOOL_LESSON_IDS) await unlock(id, psIsLessonAvailable(id, isCompletedDb));
+      for (const id of KINDERGARTEN_LESSON_IDS) await unlock(id, isKLessonAvailable(id, isCompletedDb));
       for (const id of GRADE1_LESSON_IDS) await unlock(id, isG1LessonAvailable(id, isCompletedDb));
       for (const id of GRADE2_LESSON_IDS) await unlock(id, isG2LessonAvailable(id, isCompletedDb));
       for (const id of GRADE4_LESSON_IDS) await unlock(id, isG4LessonAvailable(id, isCompletedDb));
@@ -164,7 +167,7 @@ export async function saveProgressAttempt(input: SaveInput) {
       const completedCount = freshRows.filter((progress) => progress.status === "completed").length;
       const perfectLessons = freshRows.filter((progress) => progress.status === "completed" && progress.stars >= 3).length;
       const domainCompletion: Record<string, number> = {};
-      for (const domain of [...CURRICULUM, ...PRESCHOOL_CURRICULUM, ...GRADE1_CURRICULUM, ...GRADE2_CURRICULUM, ...GRADE4_CURRICULUM]) {
+      for (const domain of [...CURRICULUM, ...PRESCHOOL_CURRICULUM, ...KINDERGARTEN_CURRICULUM, ...GRADE1_CURRICULUM, ...GRADE2_CURRICULUM, ...GRADE4_CURRICULUM]) {
         domainCompletion[domain.id] = domain.lessons.filter((lesson) => freshRows.some((progress) => progress.lessonId === lesson.id && progress.status === "completed")).length;
       }
       const context = { totalStars, completedCount, domainCompletion, perfectLessons, streak };

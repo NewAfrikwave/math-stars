@@ -8,6 +8,7 @@ import { ArrowLeft, CalendarDays, Flame, Trophy, PlayCircle, CheckCircle2 } from
 import type { Problem } from "@/lib/types";
 import { findLesson, CURRICULUM, ALL_LESSONS } from "@/lib/curriculum";
 import { findPsLesson, PRESCHOOL_LESSON_IDS } from "@/lib/preschool";
+import { KINDERGARTEN_LESSON_IDS } from "@/lib/kindergarten";
 import { GRADE1_LESSON_IDS } from "@/lib/grade1";
 import { GRADE2_LESSON_IDS } from "@/lib/grade2";
 import { GRADE4_LESSON_IDS } from "@/lib/grade4";
@@ -42,6 +43,7 @@ export function DailyChallengeView() {
   const buildDailySet = (): Problem[] => {
     const ids =
       level === "preschool" ? PRESCHOOL_LESSON_IDS :
+      level === "kindergarten" ? KINDERGARTEN_LESSON_IDS :
       level === "grade1" ? GRADE1_LESSON_IDS :
       level === "grade2" ? GRADE2_LESSON_IDS :
       level === "grade4" ? GRADE4_LESSON_IDS :
@@ -72,7 +74,7 @@ export function DailyChallengeView() {
         emoji="⚡"
         problems={problems}
         soundOn={soundOn}
-        preschool={level === "preschool" || level === "grade1"}
+        preschool={level === "preschool" || level === "kindergarten" || level === "grade1"}
         onExit={() => setRunning(false)}
         onFinish={async ({ correct, total }) => {
           const saved = await saveDailyChallenge(profileFetch, correct, total);

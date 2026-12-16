@@ -1,6 +1,10 @@
+import { validRecall } from "./retention";
+import { dayOffset } from "./calendar";
+export { dayKey, dayOffset } from "./calendar";
 import { bookSets, pages, type Page } from "./decodable-books";
 import { validCharacterPart } from "./explorer-character";
 import { postGuides, validPostEntry } from "./trading-post";
+import { isBand, readingKey } from "./reading-placement";
 import { lessons } from "./school-practice";
 
 export const trails = {
@@ -44,7 +48,6 @@ export const trailSkills: Record<Trail, Skill[]> = {
 };
 export interface Entry { key: string; value: string; at: number }
 export type Journal = Record<string,Entry>;
-export const dayKey = (d = new Date()) => [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 const dateKey = /^\d{4}-\d{2}-\d{2}$/;
 const has = (obj: object, key: string) => Object.prototype.hasOwnProperty.call(obj,key);
 export function skillInfo(id:string): readonly [string,string] | undefined {
@@ -62,7 +65,9 @@ export function validEntry(raw:unknown): raw is Entry {
   if(!raw || typeof raw !== "object") return false;
   const e = raw as Entry;
   if(typeof e.key!=="string" || e.key.length>100 || typeof e.value!=="string" || !Number.isSafeInteger(e.at) || e.at<=0 || e.at>Date.now()+86400000) return false;
+  if(e.key===readingKey) return isBand(e.value);
   const p=e.key.split("/");
+  if(p[0]==="recall") return p.length===2 && validRecall(p[1],e.value,e.at);
   if(p[0]==="post-guide") return p.length===2 && postGuides.some(guide=>guide===p[1]) && e.value==="seen";
   if(p[0]==="character") return p.length===2 && validCharacterPart(p[1], e.value);
   if(p[0]==="stamp") return p.length===2 && knownStamp(p[1]) && e.value==="earned";
@@ -72,7 +77,7 @@ export function validEntry(raw:unknown): raw is Entry {
       && (p[0]==="book"?e.value==="done":["yes","no"].includes(e.value));
   }
   if(!dateKey.test(p[1])) return false;
-  if(p[0]==="mission") return p.length===5 && ["preschool","grade1","grade2","grade3","grade4"].includes(p[2])
+  if(p[0]==="mission") return p.length===5 && ["preschool","kindergarten","grade1","grade2","grade3","grade4"].includes(p[2])
     && ["workshop","reef"].includes(p[3]) && ["guided","fresh"].includes(p[4]) && e.value==="done";
   if(p[0]==="post") return p.length===4 && validPostEntry(p[2],p[3],e.value);
   if(p[0]==="finish") return p.length===3 && has(trails,p[2]) && e.value==="done";
@@ -102,15 +107,11 @@ export function outcomes(journal:Journal, before?:string, after?:string) {
   return latest;
 }
 
-export function dayOffset(day:string, delta:number) {
-  const date=new Date(day+"T12:00:00Z");
-  date.setUTCDate(date.getUTCDate()+delta);
-  return date.toISOString().slice(0,10);
-}
 
 export function builderSkill(level:string):Skill {
   switch(level) {
     case "preschool": return "five";
+    case "kindergarten":
     case "grade1": return "ten";
     case "grade2": return "twenty";
     case "grade4": return "equivalent";
@@ -125,7 +126,7 @@ const related:Partial<Record<Trail,string[]>>={
 };
 
 export function dailyPath(level:string, journal:Journal, day:string):Trail[] {
-  const early=level==="preschool" || level==="grade1";
+  const early=level==="preschool" || level==="kindergarten" || level==="grade1";
   const math:Trail[]=early?["count","build","sum"]:level==="grade2"?["build","round","trade","sum"]:["groups","build","round","trade"];
   const discovery:Trail[]=early?["sounds","read","field"]:["read","sounds","field"];
   // Only completed calendar days influence the plan, including when playing out of order.

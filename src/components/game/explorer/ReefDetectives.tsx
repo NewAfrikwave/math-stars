@@ -23,7 +23,7 @@ function reefNote(early:boolean,fresh:boolean) {
 }
 
 export function ReefDetectives({level,fresh,finish}:{level:string;fresh:boolean;finish:(helped:boolean)=>void}) {
-  const note=reefNote(level==="preschool" || level==="grade1",fresh);
+  const note=reefNote(level==="preschool" || level==="kindergarten" || level==="grade1",fresh);
   const [night,setNight]=useState(false);
   const [observed,setObserved]=useState(false);
   const [fed,setFed]=useState(false);

@@ -1,0 +1,22 @@
+.link,.wrap,.family {font-family:"Fredoka Variable",system-ui,sans-serif;color:#183a39}
+.link,.done,.row {display:flex;align-items:center;gap:14px}
+.link {margin-top:16px;border-radius:18px;padding:14px 20px;width:100%;background:#e1f5e9;text-align:left;border:1px solid #bad6cb;box-shadow:0 3px #bad6cb}
+.link strong,.row strong {display:block;font-size:1.2rem;font-weight:600}
+.link>svg,.row b {margin-left:auto;flex:none}
+.link span:first-child {padding:10px;background:white;border-radius:50%;color:#197858}
+.wrap {max-width:760px;margin:auto;padding:1rem}
+.wrap button,.wrap h2,.hero span,.family h3 {display:inline-flex;align-items:center;gap:8px;font-weight:620}
+.wrap button {background:#e4f3ed;min-height:46px;padding:0 16px;border-radius:14px}
+.hero {background:radial-gradient(ellipse at top right,#35816b,transparent 70%),#133f40;color:#fff;padding:clamp(20px,4vw,40px);border-radius:28px;margin:16px 0}
+.hero h1 {font-size:clamp(2rem,6vw,3.5rem);font-weight:640;line-height:1.1}
+.hero p {max-width:46ch;margin:12px 0 20px;font-size:1.12rem}
+.hero button {background:#ffdb76;color:#203432;font-size:1.15rem;box-shadow:0 4px #b5893b}
+.done,.family {background:#eff6e5;padding:14px;border-radius:16px}
+.schedule {background:white;border:1px solid #d7ddd3;padding:20px;border-radius:20px;margin:16px 0}
+.schedule h2 {font-size:1.45rem}
+.row {padding:14px 0;border-bottom:1px solid #cde1d8}
+.row span {font-size:1.6rem}
+.row b {color:#226951;font-weight:550}
+.row p,.family p {color:#375750}
+.family summary {cursor:pointer;font-weight:600}
+@media(max-width:460px){.row{gap:8px}.row strong{font-size:1.03rem}.schedule{padding:14px}}

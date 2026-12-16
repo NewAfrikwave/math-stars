@@ -4,6 +4,7 @@ import { getStudentForRequest } from "@/lib/student";
 import { parseCheckpointInput } from "@/lib/lesson-checkpoint";
 import { findLesson, isLessonAvailable } from "@/lib/curriculum";
 import { findPsLesson, psIsLessonAvailable } from "@/lib/preschool";
+import { findKLesson, isLessonAvailable as isKLessonAvailable } from "@/lib/kindergarten";
 import { findG1Lesson, isLessonAvailable as isG1LessonAvailable } from "@/lib/grade1";
 import { findG2Lesson, isLessonAvailable as isG2LessonAvailable } from "@/lib/grade2";
 import { findG4Lesson, isLessonAvailable as isG4LessonAvailable } from "@/lib/grade4";
@@ -133,6 +134,7 @@ export async function POST(req: Request) {
 
 function isAvailableForLevel(level: string, lessonId: string, completed: (lessonId: string) => boolean) {
   if (level === "preschool") return psIsLessonAvailable(lessonId, completed);
+  if (level === "kindergarten") return isKLessonAvailable(lessonId, completed);
   if (level === "grade1") return isG1LessonAvailable(lessonId, completed);
   if (level === "grade2") return isG2LessonAvailable(lessonId, completed);
   if (level === "grade4") return isG4LessonAvailable(lessonId, completed);
@@ -152,6 +154,7 @@ export async function DELETE(req: Request) {
 function levelForLesson(lessonId: string) {
   if (findLesson(lessonId)) return "grade3";
   if (findPsLesson(lessonId)) return "preschool";
+  if (findKLesson(lessonId)) return "kindergarten";
   if (findG1Lesson(lessonId)) return "grade1";
   if (findG2Lesson(lessonId)) return "grade2";
   if (findG4Lesson(lessonId)) return "grade4";

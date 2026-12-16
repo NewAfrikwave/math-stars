@@ -3,10 +3,12 @@
 import { AnswerCheer } from "@/components/game/AnswerCheer";
 
 import { useState } from "react";
-import { bookKey, bookSets, nextUnread, pages, setFinished, storyHelpers, type BookSet, type LittleBook, type Page } from "@/lib/decodable-books";
+import { bookKey, bookSets, pages, setFinished, storyHelpers, type BookSet, type LittleBook, type Page } from "@/lib/decodable-books";
 import { dayKey, type Journal } from "@/lib/explorer";
 import { useGameStore } from "@/store/useGameStore";
 import { SpeakButton } from "../SpeakButton";
+import { ReadingCheck } from "./ReadingCheck";
+import { readingBands, readingBand, suggestedBook } from "@/lib/reading-placement";
 import { record } from "./journal";
 import styles from "./Explorer.module.css";
 import shelf from "./Bookshelf.module.css";
@@ -19,7 +21,10 @@ interface Props {
 export function Bookshelf({profile,entries,openActivity}:Props) {
   const [open,setOpen]=useState<LittleBook|null>(null);
   const has=(key:string)=>!!entries[key];
-  const recommended=nextUnread(has);
+  const recommended=suggestedBook(entries);
+  const [checking,setChecking]=useState(false);
+  const band=readingBand(entries);
+  if(checking) return <ReadingCheck profile={profile} close={()=>setChecking(false)}/>;
   const setsComplete=bookSets.filter(set=>setFinished(set,has)).length;
   if(open) {
     const set=bookSets.find(item=>item.books.includes(open))!;
@@ -29,8 +34,15 @@ export function Bookshelf({profile,entries,openActivity}:Props) {
   return <>
     <header className={shelf.cover}><div><span>Reading &amp; phonics</span><h1>My little bookshelf</h1>
       <p>{recommended?"Build a word, read a short story, then find the sentence that answers a question.":"You finished every book. Pick a favorite to read again."}</p>
+      <div className={styles.choices}>
+      {band==="stories" && <button className={styles.main} onClick={()=>openActivity("read")}>Play Story Detectives</button>}
       {recommended&&<button className={styles.main} onClick={()=>setOpen(recommended)}>Read {recommended.title}</button>}
+      </div>
     </div><div className={shelf.books} aria-hidden="true"><i>a</i><i>sh</i><i>ck</i></div></header>
+    <section className={styles.card}><h2>Find my reading level</h2>
+      <p>{band==="auto"?"Choose a reading starting point separate from math.":"My starting point · "+readingBands[band]} All books stay open.</p>
+      <button className={styles.main} onClick={()=>{setChecking(true);window.scrollTo(0,0);}}>Try the reading check</button>
+    </section>
     <section className={styles.card}><h2>Sound sets</h2><p>{setsComplete} of {bookSets.length} sets finished</p>
       {bookSets.map(set=><details className={shelf.set} key={set.id} open={set.books.includes(recommended!) || undefined}>
         <summary><span aria-hidden="true">{set.icon}</span> {set.name}<small>{set.books.filter(b=>has(bookKey(b.id,"evidence"))).length} / {set.books.length}</small></summary>

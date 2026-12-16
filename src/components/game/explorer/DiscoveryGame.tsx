@@ -18,7 +18,7 @@ export function DiscoveryGame({game,profile,day,level,entries,onRoom}:Props) {
   function finish(helped:boolean) {
     if (done) return;
     const result=helped?"helped":game==="workshop" && !fresh?"guided":"solo";
-    const skill=game==="reef"?"evidence":level==="preschool"?"taking":fresh?"transfer":"exchange";
+    const skill=game==="reef"?"evidence":(level==="preschool" || level==="kindergarten")?"taking":fresh?"transfer":"exchange";
     const pairs:[string,string][]=[[key+(fresh?"/fresh":"/guided"),"done"],["skill/"+day+"/"+skill+"/"+result,"seen"]];
     if(fresh) pairs.push(["stamp/"+game,"earned"]);
     void record(profile,pairs);

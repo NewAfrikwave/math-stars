@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { isAdminRequest } from "@/lib/auth";
 import { ALL_LESSONS, CURRICULUM } from "@/lib/curriculum";
 import { PRESCHOOL_CURRICULUM, PRESCHOOL_LESSON_IDS } from "@/lib/preschool";
+import { KINDERGARTEN_CURRICULUM, KINDERGARTEN_LESSON_IDS } from "@/lib/kindergarten";
 import { GRADE1_CURRICULUM, GRADE1_LESSON_IDS } from "@/lib/grade1";
 import { GRADE2_CURRICULUM, GRADE2_LESSON_IDS } from "@/lib/grade2";
 import { GRADE4_CURRICULUM, GRADE4_LESSON_IDS } from "@/lib/grade4";
@@ -11,6 +12,7 @@ import { buildActivitySeries, countInstalledFamilies } from "@/lib/admin-analyti
 
 const gradeDefinitions = [
   { level: "preschool", label: "Preschool", curricula: PRESCHOOL_CURRICULUM, lessonIds: PRESCHOOL_LESSON_IDS },
+  { level: "kindergarten", label: "Kindergarten", curricula: KINDERGARTEN_CURRICULUM, lessonIds: KINDERGARTEN_LESSON_IDS },
   { level: "grade1", label: "Grade 1", curricula: GRADE1_CURRICULUM, lessonIds: GRADE1_LESSON_IDS },
   { level: "grade2", label: "Grade 2", curricula: GRADE2_CURRICULUM, lessonIds: GRADE2_LESSON_IDS },
   { level: "grade3", label: "Grade 3", curricula: CURRICULUM, lessonIds: ALL_LESSONS.map((lesson) => lesson.lessonId) },

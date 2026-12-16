@@ -4,6 +4,7 @@ import { AnswerCheer } from "@/components/game/AnswerCheer";
 import { useEffect,useRef,useState,type CSSProperties,type ReactNode } from "react";
 import { useGameStore } from "@/store/useGameStore";
 import { trails,type Trail,type Journal } from "@/lib/explorer";
+import { activityLevel } from "@/lib/reading-placement";
 import { lessons } from "@/lib/school-practice";
 import { ToyWorld } from "../workshop/ToyWorld";
 import { activityFor,stickers } from "../workshop/Adventure";
@@ -50,7 +51,7 @@ function Hub({profile,level,start,room,books}:{profile:string;level:string;start
       inPost?<TradingPost key={profile+day+level} profile={profile} day={day} level={level} entries={entries} onRoom={()=>{setPost(false);setRoom(true);}}/>:
       inBooks?<Bookshelf profile={profile} entries={entries} openActivity={t=>{setBooks(false);go(t);}}/>:
       inRoom?<Room profile={profile} entries={entries} onFind={()=>setRoom(false)} onTrade={()=>setPost(true)}/>:
-      trail?<TrailGame key={day+level+trail} day={day} level={level} trail={trail} profile={profile} entries={entries} finish={()=>{
+      trail?<TrailGame key={day+activityLevel(level,trail,entries)+trail} day={day} level={activityLevel(level,trail,entries)} trail={trail} profile={profile} entries={entries} finish={()=>{
         void record(profile,[["finish/"+day+"/"+trail,"done"],["stamp/"+trail,"earned"]]);
         setFinished(trail);setTrail(undefined);
       }}/>:

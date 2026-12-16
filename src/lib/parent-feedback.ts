@@ -14,7 +14,7 @@ const ARCADE_GAME_KEYS = new Set([
   "shape-safari",
   "pizza-party",
 ]);
-const LEVELS = new Set(["preschool", "grade1", "grade2", "grade3", "grade4"]);
+const LEVELS = new Set(["preschool", "kindergarten", "grade1", "grade2", "grade3", "grade4"]);
 
 export function parseParentFeedback(body: unknown) {
   if (!body || typeof body !== "object") return { error: "Feedback details are required." } as const;

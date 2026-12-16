@@ -10,6 +10,7 @@ import styles from "./HomeWorld.module.css";
 
 const levels = [
   { title: "Preschool", copy: "Count objects, compare groups and spot shapes." },
+  { title: "Kindergarten", copy: "Count to 20, compare groups, make ten and explore shapes and sizes." },
   { title: "Grade 1", copy: "Build number sense and connect addition to objects you can count." },
   { title: "Grade 2", copy: "Explore tens and ones and choose strategies for adding and subtracting." },
   { title: "Grade 3", copy: "Make equal groups, trade place-value blocks and explore reading and science in School Practice." },
@@ -28,7 +29,7 @@ function GradeSample({grade}:{grade:number}) {
   const [turn,setTurn]=useState(0);
   const [feedback,setFeedback]=useState("");
   const [solved,setSolved]=useState(false);
-  const stage=builderStages(grade?"grade"+grade:"preschool",1+Math.floor(turn/3))[turn%3];
+  const stage=builderStages(["preschool","kindergarten","grade1","grade2","grade3","grade4"][grade],1+Math.floor(turn/3))[turn%3];
   if(!stage.build) return null;
   return <div className={styles.sample}>
     <span className={styles.sectionTag}><Star size={16}/> Star Builders · {levels[grade].title}</span>
@@ -43,7 +44,7 @@ function GradeSample({grade}:{grade:number}) {
 }
 
 export function PublicLanding() {
-  const [grade, setGrade] = useState(3);
+  const [grade, setGrade] = useState(4);
   const selected = levels[grade];
   return <div className={styles.page}>
     <section id="adventure" className={styles.publicHero}>

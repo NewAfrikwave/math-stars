@@ -20,6 +20,7 @@ import { FloatingSparkles, springy } from "@/components/game/MotionKit";
 
 const levelOptions: Array<{ value: Level; label: string; ages: string }> = [
   { value: "preschool", label: "Preschool", ages: "Ages 3–5" },
+  { value: "kindergarten", label: "Kindergarten", ages: "Ages 5–6" },
   { value: "grade1", label: "1st Grade", ages: "Ages 6–7" },
   { value: "grade2", label: "2nd Grade", ages: "Ages 7–8" },
   { value: "grade3", label: "3rd Grade", ages: "Ages 8–9" },

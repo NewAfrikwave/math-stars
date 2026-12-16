@@ -95,7 +95,7 @@ export function LessonView({ lessonId }: { lessonId: string }) {
                 label="Read lesson aloud"
                 size="lg"
                 variant="solid"
-                speed={level === "preschool" || level === "grade1" ? 0.82 : 0.92}
+                speed={level === "preschool" || level === "kindergarten" || level === "grade1" ? 0.82 : 0.92}
                 className="justify-center bg-[#285f3b] hover:bg-[#1f4d30]"
               />
             </div>
@@ -150,7 +150,7 @@ export function LessonView({ lessonId }: { lessonId: string }) {
           animate={{ opacity: 1, y: 0 }}
           className="mt-5 rounded-[28px] border border-[#eadfce] bg-white p-5 shadow-lg dark:bg-card sm:p-6"
         >
-          {level !== "preschool" && level !== "grade1" && (
+          {level !== "preschool" && level !== "kindergarten" && level !== "grade1" && (
             <div className="mb-4 flex flex-wrap items-center gap-2">
               <span className="mr-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">Choose a mode</span>
               {([

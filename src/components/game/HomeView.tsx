@@ -5,6 +5,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { ArrowRight, BookOpen, Calculator, ChevronRight, CloudDownload, Flame, Gift, Map, Menu, Printer, RefreshCcw, Settings, ShieldQuestion, Sparkles, Star, Trophy, Users, Volume2, VolumeX, X } from "lucide-react";
 import { CURRICULUM } from "@/lib/curriculum";
 import { PRESCHOOL_CURRICULUM } from "@/lib/preschool";
+import { KINDERGARTEN_CURRICULUM } from "@/lib/kindergarten";
 import { GRADE1_CURRICULUM } from "@/lib/grade1";
 import { GRADE2_CURRICULUM } from "@/lib/grade2";
 import { GRADE4_CURRICULUM } from "@/lib/grade4";
@@ -13,11 +14,12 @@ import { clearOfflineDeviceData } from "@/lib/offline/database";
 import { useGameStore, useOverallProgress } from "@/store/useGameStore";
 import { pathProgress, trails } from "@/lib/explorer";
 import { usePracticeDay, useJournal } from "./explorer/journal";
+import { MemoryLink } from "./MemoryReview";
 import { HomeCharacter } from "./explorer/CharacterStudio";
 import styles from "../HomeWorld.module.css";
 
-const curricula = { preschool: PRESCHOOL_CURRICULUM, grade1: GRADE1_CURRICULUM, grade2: GRADE2_CURRICULUM, grade3: CURRICULUM, grade4: GRADE4_CURRICULUM };
-const gradeLabels = { preschool: "Preschool", grade1: "Grade 1", grade2: "Grade 2", grade3: "Grade 3", grade4: "Grade 4" };
+const curricula = { preschool: PRESCHOOL_CURRICULUM, kindergarten: KINDERGARTEN_CURRICULUM, grade1: GRADE1_CURRICULUM, grade2: GRADE2_CURRICULUM, grade3: CURRICULUM, grade4: GRADE4_CURRICULUM };
+const gradeLabels = { preschool: "Preschool", kindergarten: "Kindergarten", grade1: "Grade 1", grade2: "Grade 2", grade3: "Grade 3", grade4: "Grade 4" };
 
 export function HomeView() {
   const setView = useGameStore(s => s.setView);
@@ -84,6 +86,7 @@ export function HomeView() {
         <Image src="/pip-explorer.webp" width={900} height={1350} alt="" sizes="(max-width: 650px) 100px, 230px" className={styles.missionPip}/>
       </section>
       {profile && <DailyMapLink key={profile} profile={profile} level={level}/>}
+      {profile && <MemoryLink key={profile} profile={profile}/>}
       <section className={styles.section}>
         <h2>Choose an adventure</h2>
         <div className={styles.hubCards}>
