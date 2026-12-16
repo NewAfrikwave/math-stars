@@ -529,7 +529,7 @@ export function ParentView() {
         </div>
       )}
 
-      {selectedProfileId && <FamilyRecap key={selectedProfileId} profile={selectedProfileId} name={profiles.find(p=>p.id===selectedProfileId)?.name??"Your learner"}/>}
+      {selectedProfileId && <FamilyRecap key={selectedProfileId} profile={selectedProfileId} level={profiles.find(p=>p.id===selectedProfileId)?.level??"grade3"} name={profiles.find(p=>p.id===selectedProfileId)?.name??"Your learner"}/>}
       {selectedProfileId && (() => {
         const selected = profiles.find((profile) => profile.id === selectedProfileId);
         const domains = domainsForLevel(selected?.level ?? "grade3");

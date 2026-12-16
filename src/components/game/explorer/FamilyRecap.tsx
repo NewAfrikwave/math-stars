@@ -1,28 +1,45 @@
 "use client";
-import { dayKey,outcomes,skillInfo } from "@/lib/explorer";
+import { dayOffset,outcomes,skillInfo,independentAfterHelp,practiceWeek,pathProgress,trails } from "@/lib/explorer";
 import { postTakeaway } from "@/lib/trading-post";
-import { useJournal } from "./journal";
+import { useJournal,usePracticeDay } from "./journal";
 import s from "./Explorer.module.css";
 
-export function FamilyRecap({profile,name}:{profile:string;name:string}) {
+export function FamilyRecap({profile,name,level}:{profile:string;name:string;level:string}) {
   const {entries,status,ready,refresh}=useJournal(profile);
-  const start=new Date();start.setDate(start.getDate()-6);
-  const post=postTakeaway(entries,dayKey(start));
-  const latest=Object.entries(outcomes(entries,undefined,dayKey(start))).sort((a,b)=>b[1].at-a[1].at);
+  const day=usePracticeDay();
+  const start=dayOffset(day,-6);
+  const week=practiceWeek(entries,day);
+  const path=pathProgress(level,entries,day);
+  const improved=independentAfterHelp(entries,day);
+  const active=week.filter(d=>d.activities>0).length;
+  const post=postTakeaway(entries,start);
+  const latest=Object.entries(outcomes(entries,dayOffset(day,1),start)).sort((a,b)=>b[1].at-a[1].at);
   const completed=latest.filter(([,e])=>e.kind==="solo");
   const helped=latest.filter(([,e])=>e.kind==="helped");
   const working=latest.filter(([,e])=>e.kind==="hint");
   const sections=[
     {title:"Did independently",rows:completed},
     {title:"Did with help",rows:helped},
-    {title:"Started with a clue",rows:working}
+    {title:"Started with a clue",rows:working},
+    {title:"Practiced with Pip’s demonstration",rows:latest.filter(([,e])=>e.kind==="guided")}
   ];
-  const next=latest.find(([,e])=>e.kind!=="solo");
-  return <article className={s.recap}><h2>{name}’s practice recap</h2><p>Last seven days in School Practice and the explorer activities. Each skill shows the most recent attempt.</p>
+  const next=latest.find(([,e])=>e.kind==="helped" || e.kind==="hint");
+  return <article className={s.recap}><h2>{name}’s practice recap</h2><p>Last seven days in School Practice and the explorer activities. Each skill shows the latest attempt, or a demonstration if there was no attempt.</p>
     {!ready?<p role="status">Opening practice records…</p>:<>
+      <section className={s.week}>
+        <h3>Discovery path · {path.completed} of 3 today</h3>
+        <p>{path.next?"Next up · "+trails[path.next.trail][0]:"All three stops finished today!"}</p>
+        <ol aria-label="Different discovery stops completed each day">
+          {week.map(({date,activities})=><li key={date} data-active={activities>0}>
+            <time dateTime={date}>{new Date(date+"T12:00:00").toLocaleDateString("en-US",{weekday:"short"})}</time>
+            <strong>{activities}</strong>
+          </li>)}
+        </ol>
+        <p>{active} of 7 days with a finished stop. Includes free choice. Replays count once per day.</p>
+      </section>
       {post && <section><h3>Pip’s Trading Post</h3><p>{post}</p></section>}
-      {sections.map(({title,rows})=>{
-        return <section key={title}><h3>{title}</h3>{rows.length?<ul>{rows.map(([id])=><li key={id}>{skillInfo(id)?.[0]}</li>)}</ul>:<p>No attempts in this category yet.</p>}</section>;
+      {sections.filter(section=>section.rows.length).map(({title,rows})=>{
+        return <section key={title}><h3>{title}</h3>{rows.length?<ul>{rows.map(([id])=><li key={id}>{skillInfo(id)?.[0]}{improved.has(id) && <strong className={s.growth}>With help → on their own</strong>}</li>)}</ul>:<p>No attempts in this category yet.</p>}</section>;
       })}
       <section><h3>Try next</h3><p>{next?skillInfo(next[0])?.[1]:latest.length?"Revisit the most recent skill. "+(skillInfo(latest[0][0])?.[1]??"Ask your child to explain their thinking."):"Try a stop on the daily discovery path to see the first skill here."}</p></section>
     </>}

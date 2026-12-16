@@ -1,8 +1,8 @@
 "use client";
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { loadSnapshot, saveSnapshot, removeSnapshot, listSnapshotsWithPrefix } from "@/lib/offline/database";
 import { lessons } from "@/lib/school-practice";
-import { mergeJournal, type Entry, type Journal } from "@/lib/explorer";
+import { dayKey, mergeJournal, type Entry, type Journal } from "@/lib/explorer";
 
 interface Snapshot { entries:Journal; status:"loading"|"saved"|"waiting"|"device"; ready:boolean }
 const empty:Snapshot={entries:{},status:"loading",ready:false};
@@ -91,4 +91,16 @@ export function useJournal(profile:string) {
     return ()=>{window.removeEventListener("online",refresh);window.removeEventListener("focus",refresh);clearInterval(timer);};
   },[source]);
   return {...data,refresh:source.refresh};
+}
+
+
+export function usePracticeDay() {
+  const [day,setDay]=useState(()=>dayKey());
+  useEffect(()=>{
+    const update=()=>setDay(dayKey());
+    const timer=window.setInterval(update,30000);
+    window.addEventListener("focus",update);
+    return ()=>{window.clearInterval(timer);window.removeEventListener("focus",update);};
+  },[]);
+  return day;
 }
