@@ -1,18 +1,12 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { familyScope, getStudentForRequest, listStudents, requireActiveSession } from "@/lib/student";
-import { ALL_LESSONS, CURRICULUM } from "@/lib/curriculum";
-import { PRESCHOOL_CURRICULUM } from "@/lib/preschool";
-import { KINDERGARTEN_CURRICULUM } from "@/lib/kindergarten";
-import { GRADE1_CURRICULUM } from "@/lib/grade1";
-import { GRADE2_CURRICULUM } from "@/lib/grade2";
-import { GRADE4_CURRICULUM } from "@/lib/grade4";
+import { restoreCheckpoint } from "@/lib/lesson-checkpoint";
+import { restrictToGrade, type PathSnapshot } from "@/lib/learning-paths";
 import { domainsForLevel } from "@/lib/rewards";
 import { hashPin, pinFrom, verifyPin } from "@/lib/pin";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
 import { arcadeLevel, summarizeArcadeSkills, type ArcadeSkillSummary } from "@/lib/arcade";
-
-const ALL_DOMAINS = [...CURRICULUM, ...PRESCHOOL_CURRICULUM, ...KINDERGARTEN_CURRICULUM, ...GRADE1_CURRICULUM, ...GRADE2_CURRICULUM, ...GRADE4_CURRICULUM];
 
 // GET /api/parent?pin=XXXX
 // Returns the full parent dashboard data if the PIN matches (or no PIN is set).
@@ -45,6 +39,7 @@ export async function GET(req: Request) {
     const summaries: Array<{
       id: string; name: string; avatar: string; level: string; totalStars: number;
       practiceDates: Record<string,string>;
+      path: PathSnapshot;
       streak: number; completedLessons: number; totalLessons: number; avgScore: number;
       arcadeCoins: number; arcadeWins: number; arcadeBestScore: number;
       arcadeSkills: ArcadeSkillSummary[];
@@ -52,10 +47,12 @@ export async function GET(req: Request) {
     }> = [];
     for (const p of all) {
       const profileDomains = domainsForLevel(p.level);
-      const [rows, arcadeRuns] = await Promise.all([
+      const [allRows, checkpoint, arcadeRuns] = await Promise.all([
         db.lessonProgress.findMany({ where: { studentId: p.id } }),
+        db.lessonCheckpoint.findFirst({ where: { studentId: p.id }, orderBy: { updatedAt: "desc" } }),
         db.arcadeRun.findMany({ where: { studentId: p.id, status: "completed" }, select: { gameKey: true, correctCount: true, total: true } }),
       ]);
+      const rows = restrictToGrade(p.level, allRows);
       const completed = rows.filter((r) => r.status === "completed");
       const avg =
         completed.length > 0
@@ -75,6 +72,11 @@ export async function GET(req: Request) {
         level: p.level,
         totalStars: p.totalStars,
         streak: p.streak,
+        path: {
+          completed: completed.map(row=>row.lessonId),
+          started: rows.filter(row=>row.status==="in-progress").map(row=>row.lessonId),
+          checkpoint: checkpoint ? restoreCheckpoint(checkpoint)?.lessonId : undefined,
+        },
         practiceDates: Object.fromEntries(completed.flatMap(row=>{
           const date=row.lastPlayedAt??row.completedAt;
           return date?[[row.lessonId,date.toISOString()]]:[];
@@ -94,7 +96,7 @@ export async function GET(req: Request) {
 
   const student = await getStudentForRequest(req);
 
-  const [rows, arcadeRuns] = await Promise.all([
+  const [allRows, arcadeRuns] = await Promise.all([
     db.lessonProgress.findMany({
       where: { studentId: student.id },
       orderBy: { updatedAt: "desc" },
@@ -102,9 +104,11 @@ export async function GET(req: Request) {
     db.arcadeRun.findMany({ where: { studentId: student.id, status: "completed" }, orderBy: { completedAt: "desc" } }),
   ]);
 
+  const rows = restrictToGrade(student.level, allRows);
+  const domains = domainsForLevel(student.level);
   const lessons = rows.map((r) => {
-    const found = ALL_DOMAINS.flatMap((d) => d.lessons).find((l) => l.id === r.lessonId);
-    const domain = ALL_DOMAINS.find((d) => d.lessons.some((l) => l.id === r.lessonId));
+    const found = domains.flatMap((d) => d.lessons).find((l) => l.id === r.lessonId);
+    const domain = domains.find((d) => d.lessons.some((l) => l.id === r.lessonId));
     return {
       lessonId: r.lessonId,
       title: found?.title ?? r.lessonId,
@@ -141,12 +145,12 @@ export async function GET(req: Request) {
     .slice(0, 5)
     .map((r) => ({
       lessonId: r.lessonId,
-      title: ALL_DOMAINS.flatMap((d) => d.lessons).find((l) => l.id === r.lessonId)?.title ?? r.lessonId,
+      title: domains.flatMap((d) => d.lessons).find((l) => l.id === r.lessonId)?.title ?? r.lessonId,
       bestScore: r.bestScore,
     }));
 
-  // per-domain completion (both levels)
-  const domainStats = ALL_DOMAINS.map((d) => {
+  // Per-domain completion within the learner’s selected grade.
+  const domainStats = domains.map((d) => {
     const domainRows = d.lessons.map((l) => rows.find((r) => r.lessonId === l.id));
     const done = domainRows.filter((r) => r?.status === "completed").length;
     const stars = domainRows.reduce((s, r) => s + (r?.stars ?? 0), 0);
@@ -165,7 +169,7 @@ export async function GET(req: Request) {
     studentName: student.name,
     streak: student.streak,
     totalStars,
-    totalLessons: ALL_LESSONS.length + PRESCHOOL_CURRICULUM.reduce((s, d) => s + d.lessons.length, 0),
+    totalLessons: domains.reduce((s, d) => s + d.lessons.length, 0),
     completedLessons: completed.length,
     avgScore,
     weakAreas,

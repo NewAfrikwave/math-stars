@@ -6,8 +6,8 @@ import { knownStamp,skillInfo,validEntry } from "../src/lib/explorer";
 const all=bookSets.flatMap(set=>set.books);
 const entry=(key:string,value:string)=>({key,value,at:1});
 
-test("24 unique books have buildable words, one focus spelling, and an evidence line in the story",()=>{
-  assert.equal(all.length,24);
+test("30 unique books have buildable words, one focus spelling, and an evidence line in the story",()=>{
+  assert.equal(all.length,30);
   assert.equal(new Set(all.map(b=>b.id)).size,all.length);
   for(const set of bookSets) {
     assert.equal(set.books.length,3);

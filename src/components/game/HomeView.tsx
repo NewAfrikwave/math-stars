@@ -80,8 +80,11 @@ export function HomeView() {
           <h1>{next.lesson.title}</h1>
           <p>{resume ? (resume.nextIndex >= resume.total ? "Your answers are saved. Open your results." : `Pick up at question ${resume.nextIndex + 1} of ${resume.total}.`)
             : next.gradeComplete ? "You finished this grade. Revisit this skill for extra practice." : next.lesson.subtitle}</p>
+          <div className={styles.missionActions}>
           <button className={styles.sunButton} onClick={openMission}>
             {resume && resume.nextIndex >= resume.total ? "See my results" : next.returning ? "Continue my lesson" : next.gradeComplete ? "Practice this skill" : "Start my lesson"} <ArrowRight size={18}/></button>
+          <button className={styles.glassButton} onClick={()=>setView({name:"paths"})}><Map size={18}/> My learning paths</button>
+          </div>
         </div>
         <Image src="/pip-explorer.webp" width={900} height={1350} alt="" sizes="(max-width: 650px) 100px, 230px" className={styles.missionPip}/>
       </section>

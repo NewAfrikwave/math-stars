@@ -54,6 +54,46 @@ export const bookSets = [
     book("duck","A Duck at the Dock","d u ck","p",["A duck sits on the dock.","A pup runs up.","The duck hops into the pond."],"Where did the duck go when the pup came?",["Into the pond","Into a shed","Onto a log"],2),
     book("sock","The Lost Sock","s o ck","t",["Nick has just one sock.","He peeks in his pack.","The lost sock is at the bottom."],"Where was Nick’s missing sock?",["In his pack","On the dock","In his bed"],2),
     book("rock","The Flat Rock","r o ck","p",["A flat rock sits in the mud.","Jack steps on the rock.","His sock is still dry."],"What kept Jack out of the mud?",["Stepping on the rock","Sitting on the dock","Getting a wet rag"],1)
+  ]},
+  { id:"ai", name:"Long a with ai", example:"tail", mark:"ai", icon:"🚂", books:[
+    book("late-train","The Quiet Platform","t r ai n","p",[
+      "At the station, Jo kept her eyes on the clock.",
+      "The train was late, and her little brother looked worried.",
+      "Jo pulled out a pencil and drew a maze on their paper bag.",
+      "By the time he found the way out, the train had arrived."
+    ],"How did Jo help her brother pass the time?",["She made him a puzzle","She found an earlier train","She showed him the clock"],2),
+    book("rain-tracks","Tracks in the Garden","r ai n","d",[
+      "A fox crossed the garden before the rain.",
+      "The muddy path turned smooth in the storm.",
+      "That evening, Ada found a new line of tiny prints.",
+      "Each print had three thin toes pointing forward."
+    ],"Which visitor most likely left the tiny prints?",["A bird","A fox","A child in boots"],3),
+    book("snail","A Slow Race","s n ai l","m",[
+      "A snail was crossing the path to the lettuce patch.",
+      "Nico heard the rattle of a wheelbarrow around the corner.",
+      "He stood in the middle of the path and held up his hand.",
+      "The wheelbarrow stopped until the snail reached the grass."
+    ],"Why did Nico hold up his hand?",["To keep the snail safe","To ask for some lettuce","To start a race"],3)
+  ]},
+  { id:"oa", name:"Long o with oa", example:"road", mark:"oa", icon:"⛵", books:[
+    book("boat","The Paper Boat","b oa t","c",[
+      "Lena folded a paper boat and set it on the pond.",
+      "The boat floated far beyond her reach.",
+      "She aimed a paper fan at the water, but the boat drifted even farther away.",
+      "Then the wind changed and pushed the boat back to her feet."
+    ],"What finally brought the boat back?",["A change in the wind","A paper fan","A wave from a swimmer"],3),
+    book("coat","An Odd Scarecrow","c oa t","g",[
+      "Grandpa put an old coat on a stick beside the corn.",
+      "He hoped the birds would think a farmer was on guard.",
+      "The next morning he laughed and called Mia over.",
+      "Two sparrows were building a nest in a pocket."
+    ],"What surprised Grandpa?",["The birds felt safe in the coat","The corn had grown taller","The coat had blown away"],3),
+    book("toast","The Breakfast Mystery","t oa s t","r",[
+      "A slice of toast disappeared while Ben poured the milk.",
+      "His sister was still upstairs, and the window was shut.",
+      "A trail of crumbs led under the kitchen table.",
+      "The dog sat there licking jam from his nose."
+    ],"Who most likely took the toast?",["The dog","Ben’s sister","A bird from outside"],3)
   ]}
 ];
 export type BookSet = (typeof bookSets)[number];
@@ -70,6 +110,7 @@ export function setFinished(set:BookSet,has:(key:string)=>boolean) {
 // Words that use a later spelling or an irregular high-frequency spelling can
 // be heard individually, so the child can keep reading the rest of the line.
 const supportedWords=new Set([
+  "train","eyes","pencil","worried","brother","garden","storm","prints","heard","wheelbarrow","lettuce","pond","wind","scarecrow","sparrows","pocket","slice","crumbs","kitchen",
   "a","the","is","has","his","on","in","by","up","of","as","to","he","one",
   "pond","bug","hops","off","it","sits","tips","fits","spins","spots","spot",
   "sniffs","door","open","puts","wood","into","onto","just","peeks","bottom",

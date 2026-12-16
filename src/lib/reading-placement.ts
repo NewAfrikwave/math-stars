@@ -36,10 +36,14 @@ export function activityLevel(level:string,trail:Trail,entries:Journal) {
   if(band==="auto" || (trail!=="read" && trail!=="sounds")) return level;
   return band==="stories" || (band==="teams" && trail==="sounds") ? "grade3":"grade1";
 }
-export function suggestedBook(entries:Journal) {
+export function readingOrder(entries:Journal) {
   const band=readingBand(entries);
-  const index=band==="teams" || band==="stories"?bookSets.findIndex(s=>s.id==="sh"):0;
-  const books=bookSets.slice(index).concat(bookSets.slice(0,index)).flatMap(set=>set.books);
+  const start=band==="stories"?"ai":band==="teams"?"sh":"short-a";
+  const index=bookSets.findIndex(set=>set.id===start);
+  return bookSets.slice(index).concat(bookSets.slice(0,index));
+}
+export function suggestedBook(entries:Journal) {
+  const books=readingOrder(entries).flatMap(set=>set.books);
   const unfinished=books.filter(book=>!entries[bookKey(book.id,"evidence")]);
   return unfinished.find(book=>entries[bookKey(book.id,"word")]) ?? unfinished[0];
 }

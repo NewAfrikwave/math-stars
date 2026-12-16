@@ -31,6 +31,7 @@ interface ProfileSummaryData {
   totalStars: number;
   streak: number;
   practiceDates?: Record<string,string>;
+  path?: import("@/lib/learning-paths").PathSnapshot;
   completedLessons: number;
   totalLessons: number;
   avgScore: number;
@@ -491,7 +492,7 @@ export function ParentView() {
                       return (
                         <div key={id} className="rounded-lg bg-muted/50 p-2">
                           <div className="mb-1 flex items-center justify-between text-[10px]">
-                            <span className="font-semibold text-muted-foreground">{id}</span>
+                            <span className="font-semibold text-muted-foreground">{domainsForLevel(p.level).find(domain=>domain.id===id)?.title??id}</span>
                             <span className="font-bold">{d.completed}/{d.total}</span>
                           </div>
                           <div className="h-1.5 overflow-hidden rounded-full bg-muted">
@@ -531,7 +532,7 @@ export function ParentView() {
         </div>
       )}
 
-      {selectedProfileId && <FamilyRecap key={selectedProfileId} profile={selectedProfileId} dates={profiles.find(p=>p.id===selectedProfileId)?.practiceDates??{}} level={profiles.find(p=>p.id===selectedProfileId)?.level??"grade3"} name={profiles.find(p=>p.id===selectedProfileId)?.name??"Your learner"}/>}
+      {selectedProfileId && <FamilyRecap key={selectedProfileId} profile={selectedProfileId} snapshot={profiles.find(p=>p.id===selectedProfileId)?.path} dates={profiles.find(p=>p.id===selectedProfileId)?.practiceDates??{}} level={profiles.find(p=>p.id===selectedProfileId)?.level??"grade3"} name={profiles.find(p=>p.id===selectedProfileId)?.name??"Your learner"}/>}
       {selectedProfileId && (() => {
         const selected = profiles.find((profile) => profile.id === selectedProfileId);
         const domains = domainsForLevel(selected?.level ?? "grade3");
