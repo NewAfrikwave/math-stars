@@ -29,6 +29,7 @@ const CORE_ASSETS = [
   "/learner-owl.webp",
   "/home/lantern-voyage.webp",
   "/science.webp",
+  "/home/art-studios.webp",
   ...["cap-day","kip","shell","rain","night","beavers"].map(id=>"/reading/"+id+".webp"),
   "/pip-explorer.webp",
   "/arcade-math-race-v2.webp",

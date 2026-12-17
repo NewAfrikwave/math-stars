@@ -217,6 +217,7 @@ export type GameView =
   | { name: "times-tables" }
   | { name: "school-practice" }
   | { name: "worlds"; world?: import("./practice-worlds").World }
+  | { name: "art-academy"; from?:"classroom" }
   | { name: "science-academy"; from?:"classroom" }
   | { name: "reading-academy"; from?:"books"|"paths"|"home" }
   | { name: "academy" }

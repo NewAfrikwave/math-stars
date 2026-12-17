@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowLeft, BookOpen, CalendarDays, Check, ChevronRight, FlaskConical, PawPrint, Play, Presentation, Shapes, ShoppingBag, Sparkles } from "lucide-react";
+import { Palette, ArrowLeft, BookOpen, CalendarDays, Check, ChevronRight, FlaskConical, PawPrint, Play, Presentation, Shapes, ShoppingBag, Sparkles } from "lucide-react";
 import { useGameStore } from "@/store/useGameStore";
 import { useJournal, usePracticeDay } from "../explorer/journal";
 import type { Journal, Trail } from "@/lib/explorer";
@@ -62,6 +62,7 @@ function Room({profile}:{profile:string}){
               <button className={s.friend} onClick={()=>open("shop")}><PetArt pet={pet}/><span><PawPrint size={16}/>{pet.name}</span></button>
             </div>
             <div className={s.stations}>
+              <button onClick={()=>go({name:"art-academy",from:"classroom"})}><Palette/> Art studio</button>
               <button onClick={()=>open("stories")}><Play/> Pond stories</button>
               <button onClick={()=>go({name:"worlds"})}><Sparkles/> Math worlds</button>
               <button onClick={()=>open("shop")}><PawPrint/> Pet &amp; shop</button>

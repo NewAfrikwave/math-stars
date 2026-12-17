@@ -181,3 +181,15 @@
  .quick .valley img {width:25%;height:auto}
  .quick button strong {font-size:1.24rem}
 }
+
+.artStudio {display:flex;width:100%;align-items:center;text-align:left;gap:20px;overflow:hidden;border-radius:21px;margin-top:23px;color:#56236b;background:linear-gradient(105deg,#ffe0ef,#fff2d7);box-shadow:0 4px #e7c4d1;font-size:1.06rem;font-weight:480;padding-right:16px}
+.artStudio i {width:170px;aspect-ratio:1.65;background:url(/home/art-studios.webp) left top/202% auto;flex:none}
+.artStudio strong {display:flex;align-items:center;gap:9px;font-size:1.45rem;font-weight:620;line-height:1.15;margin-bottom:4px}
+.artStudio svg {flex:none}
+.artStudio>svg {margin-left:auto}
+@media(max-width:600px){
+ .artStudio {gap:11px;font-size:.94rem;padding-right:6px}
+ .artStudio i {width:27%;min-height:108px;background-size:auto 203%}
+ .artStudio strong {font-size:1.17rem;padding-top:6px}
+ .artStudio strong svg {display:none}
+}
