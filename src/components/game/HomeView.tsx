@@ -22,6 +22,7 @@ import { weeklyPlan } from "@/lib/classroom-plan";
 import { completedDates } from "@/lib/retention";
 import { readPet } from "@/lib/classroom-pet";
 import { PetArt } from "./classroom/Pet";
+import { AcademyLink } from "./academy/Academy";
 import { CompassLink } from "./compass/SkillCompass";
 import { MemoryLink } from "./MemoryReview";
 import { HomeCharacter } from "./explorer/CharacterStudio";
@@ -95,7 +96,10 @@ export function HomeView() {
           </div>
         </div>
       </section>
-      {profile && <CompassLink key={profile+level} profile={profile} level={level}/>}
+      {profile && <div className={styles.adventureLinks}>
+        <CompassLink key={profile+level} profile={profile} level={level}/>
+        <AcademyLink key={"voyage-"+profile+level} profile={profile} level={level}/>
+      </div>}
       {profile && <LearningLinks key={profile} profile={profile} level={level}/>}
       {profile && <MemoryLink key={"memory-"+profile} profile={profile}/>}
       <section className={styles.section}>

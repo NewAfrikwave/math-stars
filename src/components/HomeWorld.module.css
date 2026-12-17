@@ -1,4 +1,7 @@
 .page {--ink:#1a305b;--night:#182644;--quiet:#4d6073;--line:#dce4e6;--paper:#fffdf8;--sun:#ffd061;color:var(--ink);background:var(--paper);font:480 1.03rem/1.4 "Fredoka Variable",ui-rounded,system-ui;}
+.adventureLinks {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.adventureLinks>button:first-child>span:last-child {font-size:0;gap:0}
+@media(max-width:760px){.adventureLinks{grid-template-columns:1fr;gap:0}}
 .wrap {width:min(1170px,calc(100% - 48px));margin-inline:auto;}
 .page h1,.page h2,.page h3,.dialog h2,.sunButton,.inkButton,.glassButton {font-family:"Fredoka Variable",ui-rounded,system-ui,sans-serif;}
 .page h2,.dialog h2 {font-size:clamp(1.7rem,3.8vw,2.65rem);font-weight:640;letter-spacing:-.037em;line-height:1.1;margin:0;}

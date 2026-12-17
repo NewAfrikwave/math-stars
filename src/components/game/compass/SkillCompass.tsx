@@ -198,7 +198,7 @@ function Session({profile,level,row,check,end,day}:SessionProps){
   </section>;
 }
 
-function Picture({model:m}:{model:Model}){
+export function Picture({model:m}:{model:Model}){
   function stars(n:number,remove=0){
     return <span className={s.stars} role="img" aria-label={n+" stars"+(remove?", "+remove+" crossed out":"")}>{Array.from({length:n},(_,i)=><i key={i} data-cross={i>=n-remove}>★</i>)}</span>;
   }
