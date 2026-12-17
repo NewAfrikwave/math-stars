@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState, type ReactNode } from "react";
-import { ArrowRight, BookOpen, Calculator, ChevronRight, CloudDownload, Flame, Gift, Map, Menu, Printer, RefreshCcw, Settings, ShieldQuestion, Sparkles, Star, Trophy, Users, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowRight, BookOpen, Calculator, ChevronRight, CloudDownload, Flame, Gift, GraduationCap, Map, Menu, Printer, RefreshCcw, Settings, ShieldQuestion, Sparkles, Star, Trophy, Users, Volume2, VolumeX, X } from "lucide-react";
 import { CURRICULUM } from "@/lib/curriculum";
 import { PRESCHOOL_CURRICULUM } from "@/lib/preschool";
 import { KINDERGARTEN_CURRICULUM } from "@/lib/kindergarten";
@@ -84,6 +84,7 @@ export function HomeView() {
           <div className={styles.missionActions}>
           <button className={styles.sunButton} onClick={openMission}>
             {resume && resume.nextIndex >= resume.total ? "See my results" : next.returning ? "Continue my lesson" : next.gradeComplete ? "Practice this skill" : "Start my lesson"} <ArrowRight size={18}/></button>
+          <button className={styles.glassButton} onClick={()=>setView({name:"classroom"})}><GraduationCap size={20}/> My classroom</button>
           <button className={styles.glassButton} onClick={()=>setView({name:"paths"})}><Map size={18}/> My learning paths</button>
           </div>
         </div>

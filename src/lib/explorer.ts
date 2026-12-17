@@ -1,3 +1,4 @@
+import { validPet } from "./classroom-pet";
 import { validWorld } from "./practice-worlds";
 import { validRecall } from "./retention";
 import { dayOffset } from "./calendar";
@@ -71,6 +72,7 @@ export function validEntry(raw:unknown): raw is Entry {
   if(typeof e.key!=="string" || e.key.length>100 || typeof e.value!=="string" || !Number.isSafeInteger(e.at) || e.at<=0 || e.at>Date.now()+86400000) return false;
   if(e.key===readingKey) return isBand(e.value);
   const p=e.key.split("/");
+  if(p[0]==="pet")return p.length===2 && validPet(p[1],e.value);
   if(p[0]==="world") return validWorld(p,e.value);
   if(p[0]==="recall") return p.length===2 && validRecall(p[1],e.value,e.at);
   if(p[0]==="post-guide") return p.length===2 && postGuides.some(guide=>guide===p[1]) && e.value==="seen";
