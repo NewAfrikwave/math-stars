@@ -7,6 +7,8 @@ import { useGameStore, profileFetch } from "@/store/useGameStore";
 import { SchoolPractice } from "@/components/game/SchoolPractice";
 import { Explorer } from "@/components/game/explorer/Explorer";
 import { Workshop } from "@/components/game/whiteboard/Workshop";
+import { ScienceAcademy } from "@/components/game/science/ScienceAcademy";
+import { ReadingAcademy } from "@/components/game/reading/ReadingAcademy";
 import { Academy } from "@/components/game/academy/Academy";
 import { SkillCompass } from "@/components/game/compass/SkillCompass";
 import { PipStudio } from "@/components/game/studio/PipStudio";
@@ -112,7 +114,7 @@ export default function Page() {
   const setSiteSettings = useGameStore((s) => s.setSiteSettings);
   const siteSettings = useGameStore((s) => s.siteSettings);
   const [installOpen, setInstallOpen] = useState(false);
-  const immersiveView = view.name === "academy" || view.name === "workshop" || view.name === "compass" || view.name === "studio" || view.name === "valley" || view.name === "home" || view.name === "times-tables" || view.name === "arcade" || view.name === "admin";
+  const immersiveView = view.name === "science-academy" || view.name === "reading-academy" || view.name === "academy" || view.name === "workshop" || view.name === "compass" || view.name === "studio" || view.name === "valley" || view.name === "home" || view.name === "times-tables" || view.name === "arcade" || view.name === "admin";
 
   useEffect(() => {
     const openInstall = () => setInstallOpen(true);
@@ -397,6 +399,10 @@ function renderView(
       return <LandingView />;
     case "home":
       return <HomeView />;
+    case "science-academy":
+      return <ScienceAcademy from={view.from}/>;
+    case "reading-academy":
+      return <ReadingAcademy from={view.from}/>;
     case "academy":
       return <Academy />;
     case "workshop":

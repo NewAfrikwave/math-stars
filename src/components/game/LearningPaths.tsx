@@ -100,6 +100,7 @@ function Learner({profile,initial}:{profile:string;initial:Subject}) {
           </ol>
           <div className={s.extras}>
             {game && <button onClick={()=>go({name:"explorer",start:game})}><Gamepad2/> Practice in {trails[game][0]}</button>}
+            {reading && <button onClick={()=>go({name:"reading-academy",from:"paths"})}><BookOpen/> Reading Academy</button>}
             {reading?<button onClick={()=>go({name:"explorer",books:true})}><BookOpen/> Open bookshelf</button>:
               <button onClick={()=>go({name:"domain",domainId:unit.id})}>View topic <ChevronRight size={16}/></button>}
           </div>

@@ -21,6 +21,7 @@ interface Props {
   openActivity:(trail:"sounds"|"read")=>void;
 }
 export function Bookshelf({profile,entries,openActivity,initialBook}:Props) {
+  const go=useGameStore(st=>st.setView);
   const [open,setOpen]=useState<LittleBook|null>(()=>bookSets.flatMap(set=>set.books).find(book=>book.id===initialBook)??null);
   const has=(key:string)=>!!entries[key];
   const recommended=suggestedBook(entries);
@@ -37,6 +38,7 @@ export function Bookshelf({profile,entries,openActivity,initialBook}:Props) {
     <header className={shelf.cover}><div><span>Reading &amp; phonics</span><h1>My little bookshelf</h1>
       <p>{recommended?"Build a word, read a short story, then find the sentence that answers a question.":"You finished every book. Pick a favorite to read again."}</p>
       <div className={styles.choices}>
+      <button className={styles.main} onClick={()=>go({name:"reading-academy",from:"books"})}>Reading Academy</button>
       {band==="stories" && <button className={styles.main} onClick={()=>openActivity("read")}>Play Story Detectives</button>}
       {recommended&&<button className={styles.main} onClick={()=>setOpen(recommended)}>Read {recommended.title}</button>}
       </div>
@@ -59,7 +61,7 @@ export function Bookshelf({profile,entries,openActivity,initialBook}:Props) {
   </>;
 }
 
-function Reader({profile,set,book,entries,close,advance}:{
+export function Reader({profile,set,book,entries,close,advance}:{
   profile:string;set:BookSet;book:LittleBook;entries:Journal;close:()=>void;advance?:()=>void;
 }) {
   const sound=useGameStore(s=>s.soundOn);

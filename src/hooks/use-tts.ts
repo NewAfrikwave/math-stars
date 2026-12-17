@@ -58,7 +58,7 @@ interface UseTTSResult {
   /** Speak the given text. Cancels any currently playing speech. */
   speak: (text: string, opts?: { speed?: number }) => void;
   /** Speak immediately with the device voice. Use inside a user gesture. */
-  speakImmediately: (text: string, opts?: { speed?: number; onFinish?: (played:boolean)=>void }) => void;
+  speakImmediately: (text: string, opts?: { speed?: number; onBoundary?: (offset:number)=>void; onFinish?: (played:boolean)=>void }) => void;
   /** Stop any current playback. */
   stop: () => void;
 }
@@ -78,7 +78,7 @@ export function useTTS(): UseTTSResult {
     const audio = getAudio();
     audio.pause();
     audio.currentTime = 0;
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+    if (typeof window !== "undefined" && typeof window.speechSynthesis?.cancel === "function") {
       window.speechSynthesis.cancel();
     }
     updateSpeechState({ ownerId: null, speaking: false, loading: false, error: null });
@@ -213,9 +213,12 @@ export function useTTS(): UseTTSResult {
   );
 
   const speakImmediately = useCallback(
-    (text: string, opts?: { speed?: number; onFinish?: (played:boolean)=>void }) => {
+    (text: string, opts?: { speed?: number; onBoundary?: (offset:number)=>void; onFinish?: (played:boolean)=>void }) => {
       const clean = speakableText(text);
-      if (!clean || typeof window === "undefined" || !window.speechSynthesis || typeof SpeechSynthesisUtterance==="undefined") {
+      if (!clean || typeof window === "undefined" || typeof SpeechSynthesisUtterance==="undefined" ||
+          typeof window.speechSynthesis?.speak !== "function" ||
+          typeof window.speechSynthesis.cancel !== "function" ||
+          typeof window.speechSynthesis.getVoices !== "function") {
         opts?.onFinish?.(false);
         return;
       }
@@ -227,6 +230,9 @@ export function useTTS(): UseTTSResult {
 
       const utterance = new SpeechSynthesisUtterance(clean);
       utterance.lang = "en-US";
+      utterance.onboundary = event => {
+        if(request===speechRequest && event.name==="word") opts?.onBoundary?.(event.charIndex);
+      };
       utterance.rate = Math.min(1.25, Math.max(0.65, opts?.speed ?? 0.92));
       utterance.pitch = 1.08;
       const voices = window.speechSynthesis.getVoices();
