@@ -58,7 +58,7 @@ function Room({profile}:{profile:string}){
               <ClassroomScene/>
               <button className={s.read} onClick={()=>go({name:"paths",subject:"reading"})}><BookOpen/>Reading</button>
               <button className={s.math} onClick={()=>go({name:"paths"})}><Shapes/>Math</button>
-              <button className={s.science} onClick={()=>go({name:"explorer",start:"field"})}><FlaskConical/>Science</button>
+              <button className={s.science} onClick={()=>go({name:"science-academy",from:"classroom"})}><FlaskConical/>Science</button>
               <button className={s.friend} onClick={()=>open("shop")}><PetArt pet={pet}/><span><PawPrint size={16}/>{pet.name}</span></button>
             </div>
             <div className={s.stations}>

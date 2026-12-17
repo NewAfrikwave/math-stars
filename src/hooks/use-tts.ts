@@ -78,7 +78,7 @@ export function useTTS(): UseTTSResult {
     const audio = getAudio();
     audio.pause();
     audio.currentTime = 0;
-    if (typeof window !== "undefined" && window.speechSynthesis) {
+    if (typeof window !== "undefined" && typeof window.speechSynthesis?.cancel === "function") {
       window.speechSynthesis.cancel();
     }
     updateSpeechState({ ownerId: null, speaking: false, loading: false, error: null });
@@ -215,7 +215,10 @@ export function useTTS(): UseTTSResult {
   const speakImmediately = useCallback(
     (text: string, opts?: { speed?: number; onBoundary?: (offset:number)=>void; onFinish?: (played:boolean)=>void }) => {
       const clean = speakableText(text);
-      if (!clean || typeof window === "undefined" || !window.speechSynthesis || typeof SpeechSynthesisUtterance==="undefined") {
+      if (!clean || typeof window === "undefined" || typeof SpeechSynthesisUtterance==="undefined" ||
+          typeof window.speechSynthesis?.speak !== "function" ||
+          typeof window.speechSynthesis.cancel !== "function" ||
+          typeof window.speechSynthesis.getVoices !== "function") {
         opts?.onFinish?.(false);
         return;
       }
