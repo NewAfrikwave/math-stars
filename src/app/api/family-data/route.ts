@@ -19,7 +19,7 @@ export async function GET(req: Request) {
   const familyStudents = await db.student.findMany({ where: scope, select: { id: true } });
   const studentIds = familyStudents.map((student) => student.id);
   const scopeKey = session.kind === "account" ? session.familyId : "legacy";
-  const [students, progress, achievements, dailyChallenges, activityEvents, arcadeRuns, tutorMessages, rewardGoals, feedback] = await Promise.all([
+  const [students, progress, achievements, dailyChallenges, activityEvents, arcadeRuns, tutorMessages, rewardGoals, feedback, explorerEntries] = await Promise.all([
     db.student.findMany({ where: scope, select: { id: true, name: true, avatar: true, level: true, totalStars: true, arcadeCoins: true, arcadeCompanion: true, streak: true, soundOn: true, lastPlayedAt: true, lastCompletedAt: true, createdAt: true, updatedAt: true } }),
     db.lessonProgress.findMany({ where: { studentId: { in: studentIds } } }),
     db.achievement.findMany({ where: { studentId: { in: studentIds } } }),
@@ -29,12 +29,13 @@ export async function GET(req: Request) {
     db.tutorMessage.findMany({ where: { studentId: { in: studentIds } } }),
     db.rewardGoal.findMany({ where: { studentId: { in: studentIds } } }),
     db.parentFeedback.findMany({ where: { scopeKey } }),
+    db.explorerEntry.findMany({ where: { studentId: { in: studentIds } } }),
   ]);
   const account = session.kind === "account" ? await db.familyAccount.findUnique({
     where: { id: session.familyId },
     select: { displayName: true, email: true, createdAt: true },
   }) : null;
-  return NextResponse.json({ exportedAt: new Date().toISOString(), account, students, progress, achievements, dailyChallenges, activityEvents, arcadeRuns, tutorMessages, rewardGoals, feedback });
+  return NextResponse.json({ exportedAt: new Date().toISOString(), account, students, progress, achievements, dailyChallenges, activityEvents, arcadeRuns, tutorMessages, rewardGoals, feedback, explorerEntries });
 }
 
 export async function DELETE(req: Request) {

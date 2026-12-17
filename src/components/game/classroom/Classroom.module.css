@@ -1,0 +1,107 @@
+.page {max-width:1160px;margin:auto;padding:15px 20px 90px;color:#203747}
+.page h1,.page h2,.page button,.page select,.player button {font-family:"Fredoka Variable",ui-rounded,system-ui,sans-serif;line-height:1.13;font-weight:600}
+.page h1 {font-size:clamp(1.9rem,4vw,3rem);margin:10px 0 20px;letter-spacing:-.024em;overflow-wrap:anywhere}
+.page h2 {font-size:1.6rem;display:flex;gap:9px;align-items:center}
+.page button,.player button,.page select {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:45px;padding:10px 15px;color:#203747;background:#eef2f6;border-radius:15px;font-size:1.02rem;cursor:pointer}
+.page button:disabled,.player button:disabled {opacity:.55;cursor:default}
+.page button:enabled:hover,.player button:enabled:hover {filter:brightness(.97);text-decoration:underline;text-underline-offset:3px}
+.page :focus-visible,.player :focus-visible {outline:4px solid #eb8d21;outline-offset:3px}
+.bar,.picks,.stations {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.bar {justify-content:space-between}
+.bar button:first-child {padding:8px 0;background:none}
+.bar .purse {background:#ffebad;color:#75410f;border:1px solid #fac96d}
+.layout,.petShop {display:grid;align-items:start;grid-template-columns: minmax(0,2.12fr) minmax(300px,1fr);gap:24px}
+.scene {position:relative;overflow:hidden;border-radius:28px;box-shadow:0 5px 0 #a56638}
+.scene>svg,.petArt,.pond {display:block;width:100%;height:auto}
+.scene button {position:absolute;background:#fffdf3;box-shadow:0 4px 0 #60331db3,0 7px 15px #30180238;border-radius:30px;font-size:clamp(1rem,1.7vw,1.2rem);transform:translate(-50%,-50%);padding:11px 19px}
+.scene button:focus-visible {outline-color:white;box-shadow:0 0 0 5px #101548}
+.scene .read {left:15%;top:60%;color:#872f28}
+.scene .math {left:48%;top:43%;color:#145650;background:#ffdf77}
+.scene .science {left:82%;top:57%;color:#403c80}
+.scene .friend {left:49%;top:75%;width:25%;display:block;padding:0;background:none;box-shadow:none}
+.scene .friend span {display:inline-flex;align-items:center;gap:5px;padding:6px 14px;background:#fffef1;margin-top:-5px;border-radius:20px;box-shadow:0 3px 0 #1d6359;color:#214d52}
+.stations {margin-top:18px}
+.stations button {flex:1;white-space:nowrap;min-height:56px;background:#ece7ff;color:#423881}
+.stations button:nth-child(2){background:#d8f1eb;color:#1a5b59}
+.stations button:last-child {background:#ffead8;color:#873c24}
+.stations svg {width:20px}
+.plan,.studio,.store,.stories button {border:1px solid #d9e0df;background:white;box-shadow:0 4px 0 #2334460e;border-radius:24px;padding:20px}
+.plan p,.store p,.studio p {line-height:1.45;margin:8px 0 12px}
+.plan progress {width:100%;display:block;height:10px;border:0;border-radius:10px;overflow:hidden;appearance:none;background:#e9efee;margin-bottom:16px}
+.plan progress::-webkit-progress-bar {background:#e9efee}
+.plan progress::-webkit-progress-value {background:#25836e;border-radius:10px}
+.plan progress::-moz-progress-bar {background:#25836e}
+.plan .step {display:grid;width:100%;grid-template-columns:30px 1fr auto;gap:10px;text-align:left;padding:11px 8px;background:white;border:1px solid transparent}
+.step b {display:grid;place-items:center;background:#eaf0f2;border-radius:50%;height:30px}
+.step small {display:block;font:600 .78rem/1.4 system-ui;color:#526478;margin-bottom:3px}
+.step[data-next=true] {border-color:#b8e1cf;background:#ebfaf2}
+.step[data-done=true] b,.step[data-next=true] b,.page .primary,.picks button[aria-pressed=true] {background:#156452;color:white}
+.plan .note {font-size:.87rem;color:#4c6073;margin-bottom:0}
+.petShop {grid-template-columns:1fr 1.26fr}
+.studio {text-align:center;background:linear-gradient(160deg,#dcf2e5,#ffefd2)}
+.studio .petButton {display:flex;flex-direction:column;margin:auto;background:none;padding:0}
+.petButton>span {width:min(230px,55vw)}
+.petButton b {display:inline-flex;align-items:center;gap:8px;font-size:1.5rem}
+.picks {justify-content:center;margin:11px 0;gap:6px}
+.picks button {background:#fff;border:1px solid #d1dbd8;padding:9px 12px}
+.picks i {width:28px;height:28px;border-radius:50%;border:1px solid #2b374228}
+.studio label {font-weight:600;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+.studio select {background:white}
+.items,.stories {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.items button,.stories button {display:flex;flex-direction:column;align-items:center;background:#fffbf0;border:2px solid #f3e2c5;padding:8px}
+.items button[aria-pressed=true] {border-color:#25836e;background:#ddf5ec}
+.items .petArt {width:min(105px,28vw)}
+.items small,.stories small {color:#405671;font-size:.9rem}
+.checkout {margin-top:14px}
+.checkout button {margin:3px}
+.stories {grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;gap:16px}
+.stories button {padding:0 0 16px;background:white;overflow:hidden;border:1px solid #d1dbd8}
+.stories b {font-size:1.25rem;margin-top:10px}
+.player {border-radius:22px;overflow:hidden;background:#e6f5f4;margin:15px auto;text-align:center;max-width:620px}
+.player p {padding:0 14px;font:600 1.2rem/1.4 system-ui}
+.family {border-radius:19px;background:#fff5dd;padding:17px}
+.family summary {cursor:pointer;font-weight:700}
+@media(prefers-reduced-motion:no-preference) {
+ .tail {transform-origin:148px 166px;animation:wag 2.1s ease-in-out 2}
+ .hop {animation:hop .56s ease-out}
+ .pup {animation:pup .74s ease-out}
+ .duckJump {animation:splash .92s ease-in-out}
+ .fin {animation:fin 2.2s ease-out}
+ .boat {transition:transform 1.7s ease-in-out}
+ .fan {animation:fan .55s ease-in-out 5;transform-origin:14px 58px}
+ .wind {animation:wind 1.3s ease-out 2}
+}
+.duckJump {transform:translate(171px,48px)}
+@keyframes wag {0%,100%{transform:rotate(0deg)}50%{transform:rotate(-20deg)}}
+@keyframes hop {0%,100%{transform:translateY(0)}45%{transform:translateY(-22px) rotate(-5deg)}}
+@keyframes pup {from{transform:translateX(-95px)}to{transform:translateX(0)}}
+@keyframes splash {0%{transform:translate(0,0)}45%{transform:translate(85px,-46px)}85%{transform:translate(159px,53px)}100%{transform:translate(171px,48px)}}
+@keyframes fin {from{transform:translate(-78px,30px);opacity:0}to{transform:translate(0,0);opacity:1}}
+@keyframes fan {50%{transform:rotate(22deg)}}
+@keyframes wind {from{stroke-dasharray:5 200}to{stroke-dasharray:170 200}}
+@media(max-width:880px){
+ .layout {grid-template-columns:1fr;gap:16px}
+ .page {max-width:760px}
+ .plan .step {padding:8px}
+ .petShop {gap:15px}
+ .petShop>div {padding:13px}
+}
+@media(max-width:680px){
+ .page {padding:8px 12px 80px}
+ .bar button {font-size:.96rem}
+ .page h1 {margin:8px 0 14px}
+ .scene {border-radius:18px}
+ .scene button {font-size:.95rem;min-height:40px;padding:7px 11px}
+ .scene button>svg:not(.petArt),.scene .friend span svg {display:none}
+ .scene .friend {width:22%;top:74%}
+ .scene .friend span {padding:3px 9px;font-size:.85rem}
+ .scene .read {left:16%}
+ .scene .science {left:84%}
+ .stations {gap:6px;margin-top:13px;flex-wrap:nowrap}
+ .stations button {flex-direction:column;font-size:.91rem;white-space:normal;padding:8px 3px;gap:5px}
+ .petShop,.stories {grid-template-columns:1fr}
+ .plan {padding:16px}
+ .store .items {gap:7px}
+ .items button {font-size:.95rem}
+ .petButton>span {width:145px}
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { PondPlayer, pondBooks } from "../classroom/PondStories";
 import { AnswerCheer } from "@/components/game/AnswerCheer";
 
 import { useState } from "react";
@@ -126,6 +127,7 @@ function Reader({profile,set,book,entries,close,advance}:{
         <button className={styles.choice} aria-label={"Add "+tile} disabled={correct} key={tile} onClick={()=>addTile(tile)}>{tile}</button>)}</div>
     </>}
     {(page==="meaning" || page==="evidence")&&<>
+      {page==="meaning" && pondBooks.includes(book) && <PondPlayer book={book}/>}
       {page==="meaning"?<div className={shelf.paper}>{book.lines.map(line=><p key={line}>{line}</p>)}</div>:
         <p className={styles.passage}><strong>{book.question}</strong><br/>{book.choices[0]}</p>}
       {sound && <span onClickCapture={help}><SpeakButton text={book.lines.join(" ")} label="Read the story with me"/></span>}

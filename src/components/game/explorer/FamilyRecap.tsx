@@ -1,5 +1,6 @@
 "use client";
 import { dayOffset,outcomes,skillInfo,independentAfterHelp,practiceWeek,pathProgress,trails } from "@/lib/explorer";
+import { FamilyWeek } from "../classroom/Classroom";
 import { FamilyPaths } from "../LearningPaths";
 import type { PathSnapshot } from "@/lib/learning-paths";
 import { WorldReport } from "./Worlds";
@@ -32,6 +33,7 @@ export function FamilyRecap({profile,name,level,dates,snapshot}:{snapshot?:PathS
   return <article className={s.recap}><h2>{name}’s practice recap</h2>
     {!ready?<p role="status">Opening practice records…</p>:<>
       {snapshot && <FamilyPaths snapshot={snapshot} entries={entries} level={level}/>}
+      {snapshot && <FamilyWeek level={level} snapshot={snapshot} dates={dates} entries={entries} day={day}/>}
       <section className={s.week}>
         <h3>Discovery path · {path.completed} of 3 today</h3>
         <p>{path.next?"Next up · "+trails[path.next.trail][0]:"All three stops finished today!"}</p>

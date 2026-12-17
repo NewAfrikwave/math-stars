@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState, type ReactNode } from "react";
-import { ArrowRight, BookOpen, Calculator, ChevronRight, CloudDownload, Flame, Gift, Map, Menu, Printer, RefreshCcw, Settings, ShieldQuestion, Sparkles, Star, Trophy, Users, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowRight, BookOpen, Calculator, ChevronRight, CloudDownload, Flame, Gift, FlaskConical, Gamepad2, GraduationCap, Shapes, Map, Menu, Printer, RefreshCcw, Settings, ShieldQuestion, Sparkles, Star, Trophy, Users, Volume2, VolumeX, X } from "lucide-react";
 import { CURRICULUM } from "@/lib/curriculum";
 import { PRESCHOOL_CURRICULUM } from "@/lib/preschool";
 import { KINDERGARTEN_CURRICULUM } from "@/lib/kindergarten";
@@ -14,7 +14,12 @@ import { clearOfflineDeviceData } from "@/lib/offline/database";
 import { useGameStore, useOverallProgress } from "@/store/useGameStore";
 import { pathProgress, trails } from "@/lib/explorer";
 import { usePracticeDay, useJournal } from "./explorer/journal";
-import { WorldPreview } from "./explorer/Worlds";
+import { HomeBrand, PipLandscape } from "../HomeBrand";
+import home from "../HomePage.module.css";
+import { weeklyPlan } from "@/lib/classroom-plan";
+import { completedDates } from "@/lib/retention";
+import { readPet } from "@/lib/classroom-pet";
+import { PetArt } from "./classroom/Pet";
 import { MemoryLink } from "./MemoryReview";
 import { HomeCharacter } from "./explorer/CharacterStudio";
 import styles from "../HomeWorld.module.css";
@@ -66,7 +71,7 @@ export function HomeView() {
   return <div className={styles.page}>
     <div className={styles.wrap}>
       <header className={styles.learnerHeader}>
-        <Image src="/brand/math-stars-logo.png" alt="Math Stars" width={160} height={42} priority/>
+        <HomeBrand/>
         <div className={styles.tools}>
           <span aria-label={stars+" stars"}><Star size={19} fill="#ffd058"/>{stars}</span>
           <button onClick={() => setSoundOn(!soundOn)} aria-label={soundOn ? "Mute sound" : "Enable sound"}>{soundOn ? <Volume2/> : <VolumeX/>}</button>
@@ -74,8 +79,7 @@ export function HomeView() {
         </div>
       </header>
       <section className={styles.mission}>
-        <Image src="/explorer-study-bg.webp" fill sizes="(max-width: 1200px) 100vw, 1150px" priority alt="" className={styles.worldArt}/>
-        <div className={styles.heroShade}/>
+        <PipLandscape/>
         <div className={styles.missionText}>
           <span className={styles.gradeLabel}>{gradeLabels[level]} · {name}</span>
           <h1>{next.lesson.title}</h1>
@@ -87,26 +91,22 @@ export function HomeView() {
           <button className={styles.glassButton} onClick={()=>setView({name:"paths"})}><Map size={18}/> My learning paths</button>
           </div>
         </div>
-        <Image src="/pip-explorer.webp" width={900} height={1350} alt="" sizes="(max-width: 650px) 100px, 230px" className={styles.missionPip}/>
       </section>
-      {profile && <DailyMapLink key={profile} profile={profile} level={level}/>}
-      {profile && <MemoryLink key={profile} profile={profile}/>}
+      {profile && <LearningLinks key={profile} profile={profile} level={level}/>}
+      {profile && <MemoryLink key={"memory-"+profile} profile={profile}/>}
       <section className={styles.section}>
         <h2>Choose an adventure</h2>
-        <div className={styles.hubCards}>
-          <button className={styles.gameCard} onClick={()=>setView({name:"worlds"})}>
-            <WorldPreview/>
-            <div><div><h3>Pip’s math worlds</h3><p>Fly a balloon, light lanterns and earn a new scarf</p></div><ChevronRight size={18}/></div>
-          </button>
-          <WorldCard title="Reading & phonics" art="/journey-activity.webp" note="Read little books, blend sounds and find story clues" action={() => setView({name:"explorer",books:true})}/>
-          <button className={styles.gameCard} onClick={() => setView({name:"explorer",room:true})}>
-            {profile && <HomeCharacter key={profile} profile={profile}/>}
-            <div><div><h3>My character &amp; room</h3><p>Dress your explorer and display your rewards</p></div><ChevronRight size={18}/></div>
-          </button>
-          {level === "grade3" && <WorldCard title="School Practice" art="/journey-activity.webp" note="Explore math, reading and science" action={() => setView({ name: "school-practice" })}/>}
-          <WorldCard title="Math Arcade" art="/arcade-rocket-builder-v2.webp" note="Build rockets and hunt for treasure" action={() => setView({ name: "arcade" })}/>
-          <WorldCard title="Times Table Lab" art="/equal-groups-baskets.webp" note="Explore the tables from 2 to 12" action={() => setView({ name: "times-tables" })}/>
-          {settings?.dailyChallengeEnabled !== false && <WorldCard title="Daily Challenge" art="/journey-daily-mission-v2.webp" note="Try today’s five questions" action={() => setView({ name: "daily" })}/>}
+        <div className={home.subjects}>
+          <Adventure art="math" icon={<Shapes/>} title="Pip’s math worlds" action={()=>setView({name:"worlds"})}/>
+          <Adventure art="reading" icon={<BookOpen/>} title="Reading & phonics" action={()=>setView({name:"explorer",books:true})}/>
+          <Adventure art="science" icon={<FlaskConical/>} title="Science" action={()=>setView({name:"explorer",start:"field"})}/>
+          <Adventure art="games" icon={<Gamepad2/>} title="Math Arcade" action={()=>setView({name:"arcade"})}/>
+        </div>
+        <div className={styles.extras}>
+          <Kit label="My character & room" icon={profile && <span className={styles.portrait}><HomeCharacter key={profile} profile={profile}/></span>} action={()=>setView({name:"explorer",room:true})}/>
+          <Kit label="Times Table Lab" icon={<Calculator/>} action={()=>setView({name:"times-tables"})}/>
+          {settings?.dailyChallengeEnabled !== false && <Kit label="Daily Challenge" icon={<Sparkles/>} action={()=>setView({name:"daily"})}/>}
+          {level==="grade3" && <Kit label="School Practice" icon={<GraduationCap/>} action={()=>setView({name:"school-practice"})}/>}
         </div>
       </section>
       <div className={styles.dashboard}>
@@ -151,27 +151,49 @@ export function HomeView() {
   </div>;
 }
 
-function WorldCard({title, art, note, action}: {title:string; art:string; note:string; action:()=>void}) {
-  return <button className={styles.gameCard} onClick={action}><Image src={art} width={520} height={290} sizes="(max-width: 650px) 48vw, 275px" alt=""/>
-    <div><div><h3>{title}</h3><p>{note}</p></div><ChevronRight size={18}/></div></button>;
+function Adventure({title, art, icon, action}: {title:string; art:string; icon:ReactNode; action:()=>void}) {
+  return <button data-art={art} onClick={action}>
+    <Image src={"/home/"+art+".webp"} width={680} height={375} alt="" unoptimized/>
+    <span>{icon}{title}<ChevronRight size={18}/></span>
+  </button>;
 }
 function Kit({ icon, label, action }: {icon:ReactNode; label:string; action:()=>void}) {
   return <button onClick={action}>{icon}{label}</button>;
 }
 
-
-
-function DailyMapLink({profile,level}:{profile:string;level:string}) {
+function LearningLinks({profile,level}:{profile:string;level:string}) {
   const {entries,ready}=useJournal(profile);
   const day=usePracticeDay();
   const setView=useGameStore(state=>state.setView);
+  const progress=useGameStore(state=>state.progress);
+  const checkpoint=useGameStore(state=>state.activeCheckpoint);
   const {completed,next,stops}=pathProgress(level,entries,day);
-  return <button className={styles.dailyPath} onClick={()=>setView({name:"explorer"})}>
-    <Image alt="" src="/landing-hero-world-v2.webp" width={260} height={150} sizes="150px"/>
-    <span><strong>My discovery path</strong>
-      {ready && next?(next.started?"Continue with ":"Up next · ")+trails[next.trail][0]:ready?"All three stops complete!":"Three adventures for today"}</span>
-    {ready && <span className={styles.pathStars}>{stops.map(stop=>
-      <Star key={stop.trail} aria-hidden="true" fill={stop.done?"#ffca40":"none"}/>)}{completed} of 3</span>}
-    <ChevronRight aria-hidden="true"/>
-  </button>;
+  const rows=Object.values(progress);
+  const plan=weeklyPlan(level,{
+    completed:rows.filter(row=>row.status==="completed").map(row=>row.lessonId),
+    started:rows.filter(row=>row.status==="in-progress").map(row=>row.lessonId),
+    checkpoint:checkpoint?.lessonId
+  },completedDates(progress),entries,day);
+  const pet=readPet(entries);
+  return <div className={styles.quick}>
+    <button onClick={()=>setView({name:"explorer"})}>
+      <Image alt="" src="/journey-activity.webp" width={240} height={180} sizes="130px"/>
+      <span><strong>My discovery path</strong>
+        {ready && next?(next.started?"Continue with ":"Up next · ")+trails[next.trail][0]:ready?"All three stops complete!":"Three adventures for today"}
+        {ready && <span className={styles.pathStars}>{stops.map(stop=>
+          <Star key={stop.trail} aria-hidden="true" fill={stop.done?"#ffca40":"none"}/>)}{completed} of 3 today</span>}
+      </span>
+      <ChevronRight/>
+    </button>
+    <button aria-label="My classroom" aria-describedby="week-summary" onClick={()=>setView({name:"classroom"})}>
+      <span className={styles.pet}><PetArt pet={pet}/></span>
+      <span><strong>My classroom</strong>
+        <span id="week-summary">Weekly plan &amp; {pet.name}’s pet shop
+          {ready && <span className={styles.pathStars}>{plan.tasks.map(task=>
+            <Star key={task.subject+task.id} aria-hidden="true" fill={task.done?"#ffca40":"none"}/>)}{plan.done} of {plan.tasks.length} this week</span>}
+        </span>
+      </span>
+      <ChevronRight/>
+    </button>
+  </div>;
 }
