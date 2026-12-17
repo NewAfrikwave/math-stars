@@ -14,6 +14,7 @@ import { clearOfflineDeviceData } from "@/lib/offline/database";
 import { useGameStore, useOverallProgress } from "@/store/useGameStore";
 import { pathProgress, trails } from "@/lib/explorer";
 import { usePracticeDay, useJournal } from "./explorer/journal";
+import { WorldPreview } from "./explorer/Worlds";
 import { MemoryLink } from "./MemoryReview";
 import { HomeCharacter } from "./explorer/CharacterStudio";
 import styles from "../HomeWorld.module.css";
@@ -93,6 +94,10 @@ export function HomeView() {
       <section className={styles.section}>
         <h2>Choose an adventure</h2>
         <div className={styles.hubCards}>
+          <button className={styles.gameCard} onClick={()=>setView({name:"worlds"})}>
+            <WorldPreview/>
+            <div><div><h3>Pip’s math worlds</h3><p>Fly a balloon, light lanterns and earn a new scarf</p></div><ChevronRight size={18}/></div>
+          </button>
           <WorldCard title="Reading & phonics" art="/journey-activity.webp" note="Read little books, blend sounds and find story clues" action={() => setView({name:"explorer",books:true})}/>
           <button className={styles.gameCard} onClick={() => setView({name:"explorer",room:true})}>
             {profile && <HomeCharacter key={profile} profile={profile}/>}

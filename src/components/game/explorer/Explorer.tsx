@@ -1,5 +1,6 @@
 "use client";
 
+import { worlds } from "@/lib/practice-worlds";
 import { AnswerCheer } from "@/components/game/AnswerCheer";
 import { useEffect,useRef,useState,type CSSProperties,type ReactNode } from "react";
 import { useGameStore } from "@/store/useGameStore";
@@ -150,6 +151,7 @@ function Challenge({stage,seed,previousHelp,practiceAgain,assist,solved,next,las
   </section>;
 }
 function stamp(id:string):readonly [string,string] {
+  if(id==="grove" || id==="sky")return [worlds[id].sticker,worlds[id].icon];
   if(id==="reef" || id==="workshop") return [discoveries[id].sticker,discoveries[id].icon];
   if(id==="shell-post") return ["Pip’s shell sticker","🐚"];
   const set=bookSets.find(item=>id==="bookset-"+item.id);

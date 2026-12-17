@@ -24,7 +24,9 @@ test("character rewards use existing achievements and incomplete reading and dup
   assert.equal(locked.crown.available, false);
   assert.equal(locked.pin.available, false);
   const complete = mergeJournal(partial, [entry(bookKey(id,"evidence"),"done"), entry("stamp/sounds","earned"), entry("stamp/field","earned")]);
-  assert.ok(Object.values(characterRewards(complete, 1)).every(item => item.available));
+  assert.equal(characterRewards(complete,1).aurora.available,false);
+  const both=mergeJournal(complete,[entry("stamp/grove","earned"),entry("stamp/sky","earned")]);
+  assert.ok(Object.values(characterRewards(both, 1)).every(item => item.available));
 });
 
 test("saved looks are profile-local and stale updates cannot undo more recent choices", () => {

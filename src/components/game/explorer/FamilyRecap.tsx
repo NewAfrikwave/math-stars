@@ -2,6 +2,7 @@
 import { dayOffset,outcomes,skillInfo,independentAfterHelp,practiceWeek,pathProgress,trails } from "@/lib/explorer";
 import { FamilyPaths } from "../LearningPaths";
 import type { PathSnapshot } from "@/lib/learning-paths";
+import { WorldReport } from "./Worlds";
 import { FamilyMemory } from "../MemoryReview";
 import { ReadingSettings } from "./ReadingCheck";
 import { postTakeaway } from "@/lib/trading-post";
@@ -42,6 +43,7 @@ export function FamilyRecap({profile,name,level,dates,snapshot}:{snapshot?:PathS
         </ol>
         <p>{active} of 7 days with a finished stop. Includes free choice. Replays count once per day.</p>
       </section>
+      <WorldReport level={level} entries={entries}/>
       <FamilyMemory level={level} dates={dates} entries={entries} day={day}/>
       <ReadingSettings profile={profile} entries={entries}/>
       {post && <section><h3>Pip’s Trading Post</h3><p>{post}</p></section>}
