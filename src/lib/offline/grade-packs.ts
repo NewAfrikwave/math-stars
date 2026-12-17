@@ -27,6 +27,8 @@ const CORE_ASSETS = [
   "/pip-tutor.webp",
   "/learner-fox.webp",
   "/learner-owl.webp",
+  "/home/lantern-voyage.webp",
+  "/pip-explorer.webp",
   "/arcade-math-race-v2.webp",
   "/arcade-treasure-hunt-v2.webp",
   "/arcade-rocket-builder-v2.webp",
