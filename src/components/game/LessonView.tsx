@@ -73,6 +73,11 @@ export function LessonView({ lessonId }: { lessonId: string }) {
           )}
         </div>
 
+        <button className="mb-5 flex min-h-16 w-full items-center gap-3 rounded-3xl border-2 border-indigo-200 bg-indigo-50 px-5 py-3 text-left font-display text-indigo-950 shadow-sm hover:bg-indigo-100"
+          onClick={()=>setView({name:"studio",lessonId,from:"lesson"})}>
+          <PlayCircle className="size-9 shrink-0 text-indigo-600"/>
+          <span><strong className="block text-xl">Learn with Pip</strong>Watch each step, listen and try it together.</span>
+        </button>
         {lessonId === "mult-concept" && level === "grade3" && siteSettings?.manipulativesEnabled !== false && (
           <EqualGroupsLesson key={currentProfileId} onPractice={() => setView({ name: "practice", lessonId, difficulty })} />
         )}

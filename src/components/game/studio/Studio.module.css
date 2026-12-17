@@ -1,0 +1,105 @@
+.page {min-height:100dvh;background:linear-gradient(#dcf4fe,#fff9ee 84%);color:#19345c;font:470 1.07rem/1.42 "Fredoka Variable",ui-rounded,system-ui;padding-bottom:40px}
+.page h1,.page h2 {font-weight:630;line-height:1.12;letter-spacing:-.022em;text-wrap:balance}
+.page h1 {font-size:clamp(1.85rem,3.3vw,2.75rem);margin:19px 0}
+.page h2 {font-size:clamp(1.38rem,2.25vw,1.86rem)}
+.page button,.header,.header>span:last-child,.top,.controls,.switches,.practice>div,.special h2,.all h2,.summary {display:flex;align-items:center;gap:9px}
+.page button {font-weight:550;min-height:44px;border-radius:15px;line-height:1.2;background:#efedfd;color:#433294;padding:10px 15px;justify-content:center;touch-action:manipulation}
+.page button:enabled,.page summary {cursor:pointer}
+.page button:disabled {opacity:.58}
+.page button:hover:enabled {filter:brightness(.96)}
+.page :is(button,summary):focus-visible {outline:4px solid #2479d1;outline-offset:3px}
+.page :is(h1,h2):focus {outline:none}
+.header,.top {justify-content:space-between}
+.header {background:white;padding:10px max(3vw,(100% - 1120px)/2);box-shadow:0 3px 8px #32527c11}
+.header>span:last-child {color:#22624d;font-size:1rem}
+.wrap {width:min(980px,94vw);margin:auto}
+.hero,.stage {position:relative;border-radius:21px;overflow:hidden;background:#064b3c}
+.hero img,.stage img {display:block;width:100%;height:auto}
+.hero>div,.board {position:absolute;inset:10% 5% 13% 30%;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:clamp(5px,1vw,14px)}
+.hero b {font-weight:540;color:#ffde75;font-size:clamp(.88rem,1.8vw,1.35rem)}
+.hero h2 {font-size:clamp(1.17rem,4vw,3rem)}
+.page .sun {background:#ffda60;color:#4b2c18;box-shadow:0 4px #d78c29;padding:14px 20px;font-size:1.17rem;margin-top:8px}
+.special,.all {margin-top:28px}
+.special h2 svg,.all h2 svg {color:#7753cd}
+.special>div {display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:14px}
+.special button,.all details,.player,.summary {background:white;border-radius:22px;border:1px solid #dce2ee;box-shadow:0 4px #d9e2f1}
+.special button {color:#19345c;text-align:left;padding:16px;gap:13px;font-size:1.24rem;justify-content:start}
+.special button>svg:first-child {width:52px;height:52px;background:#e7e3ff;color:#6945ce;padding:10px;border-radius:17px;flex:none}
+.special button+button>svg:first-child {background:#d6f5ec;color:#11795a}
+.special button>svg:last-child {margin-left:auto;flex:none}
+.special small {display:block;font-size:.96rem;color:#4b5d7e;font-weight:420;margin-top:5px}
+.all p {margin:9px 0 15px}
+.all details {margin-top:12px;padding:0 20px}
+.all summary {font-size:1.16rem;font-weight:570;padding:17px 0}
+.all button {width:100%;border-top:1px solid #dfe5ef;border-radius:0;background:white;justify-content:start;text-align:left;padding:13px 2px;color:#1b406e}
+.all small {margin-left:auto;color:#5b4786;white-space:nowrap}
+.player,.summary {padding:17px}
+.top {margin:0 3px 14px;gap:18px}
+.top>span {font-size:1.15rem;color:#4c39a6;font-weight:590}
+.dots {flex:1;display:flex;gap:6px}
+.dots i {height:9px;border-radius:20px;background:#e8e9f7;flex:1}
+.dots i[data-filled=true] {background:#7a56dc}
+.switches button {font-size:.98rem;padding:9px 12px}
+.switches [aria-pressed=true] {background:#ddf6eb;color:#17624b}
+.board {gap:2%;inset:10% 5% 14% 30%;container-type:inline-size}
+.board svg {display:block;width:100%;height:70%}
+.board strong {font-size:clamp(1.32rem,9cqw,3.6rem);font-weight:580;line-height:1.1;text-wrap:balance;color:#ffde7a}
+.board strong[data-long=true] {font-size:clamp(1rem,6cqw,2.4rem)}
+.visual {margin:14px auto;max-width:620px;overflow:auto}
+.controls {margin:17px 0;flex-wrap:wrap}
+.controls button {min-width:46px;min-height:47px}
+.page .primary {background:linear-gradient(#7759e7,#5935c6);color:white;box-shadow:0 4px #40238e}
+.page .next {margin-left:auto;background:#12795d;color:white;box-shadow:0 4px #0b4d41}
+.caption {text-align:center;max-width:820px;margin:12px auto;padding:13px;background:#f0f7ff;border-radius:17px}
+.caption b {display:block;color:#5238af;font-size:1rem;font-weight:580;margin-bottom:4px}
+.caption p {font-size:clamp(1.14rem,2vw,1.52rem);line-height:1.32;text-wrap:pretty}
+.caption small {display:block;font-size:1.04rem;margin-top:6px}
+.notice {text-align:center;color:#674014;font-size:1rem}
+.practice {max-width:550px;margin:auto}
+.practice>div {gap:14px;margin:15px 0}
+.practice>div button {flex:1;border:2px solid #d9d5f6;font-size:1.65rem;box-shadow:0 3px #c6bfed;background:#f6f4ff}
+.practice button[data-wrong=true] {background:#ffedbf;border-color:#e1ae4d}
+.practice>button,.page .restart {margin:auto;background:white}
+.page .restart {font-size:.96rem;color:#4c5670}
+.summary {flex-direction:column;gap:17px;padding:40px 16px;text-align:center}
+@media(prefers-reduced-motion:no-preference){
+ .slide {animation:transfer .72s cubic-bezier(.18,.52,.26,1) var(--delay) both}
+ @keyframes transfer {from{transform:translate(var(--dx),var(--dy))}to{transform:translate(0,0)}}
+ .counter {animation:appear .37s cubic-bezier(.25,.79,.42,1.18) var(--delay) both}
+ .board strong {animation:appear .32s ease-out both}
+ @keyframes appear {from{opacity:0;transform:translateY(-17px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:700px){
+ .header {padding:10px 3%;gap:6px}
+ .header>span:nth-child(2) {font-size:clamp(1.03rem,5vw,1.52rem);gap:3px}
+ .header button,.header>span:last-child {font-size:.94rem;padding:7px;gap:3px}
+ .wrap {width:95vw}
+ .page h1 {font-size:1.75rem;margin:15px 4px}
+ .special>div {grid-template-columns:1fr}
+ .hero,.stage {border-radius:15px}
+ .hero>div {inset:8% 4% 10% 29%;gap:4px}
+ .hero h2 {font-size:clamp(1rem,4.4vw,1.7rem)}
+ .page .sun {font-size:.93rem;padding:7px 11px;margin:0;min-height:40px}
+ .player {padding:10px}
+ .top {flex-wrap:wrap;gap:8px;margin:0 0 10px}
+ .top>span {font-size:.98rem}
+ .switches {gap:5px}
+ .switches button {padding:8px;gap:4px;font-size:.9rem}
+ .dots {order:3;flex:0 0 100%}
+ .dots i {height:6px}
+ .controls {gap:7px;margin:13px 0}
+ .controls button {padding:8px;gap:4px;min-width:42px;font-size:.96rem}
+ .caption {padding:12px 9px}
+ .practice>div {gap:9px}
+ .practice>div button {font-size:1.3rem}
+ .all details {padding:0 13px}
+}
+@media(max-width:395px){
+ .header>span:nth-child(2)>span {display:none}
+ .controls button {font-size:.88rem;padding:6px}
+ .controls .primary svg,.controls .next svg {display:none}
+ .hero b {display:none}
+ .hero h2 {font-size:clamp(.92rem,4.3vw,1.1rem)}
+ .top>span {font-size:.88rem}
+ .switches button {font-size:.82rem;padding:7px}
+}

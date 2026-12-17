@@ -105,3 +105,8 @@
  .items button {font-size:.95rem}
  .petButton>span {width:145px}
 }
+
+
+.studio {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:10px 0 20px}
+.studio h1 {margin:0}
+.studio button {background:#6342c9;color:white}
