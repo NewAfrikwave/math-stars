@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowLeft, BookOpen, CalendarDays, Check, ChevronRight, FlaskConical, PawPrint, Play, Shapes, ShoppingBag, Sparkles } from "lucide-react";
+import { ArrowLeft, BookOpen, CalendarDays, Check, ChevronRight, FlaskConical, PawPrint, Play, Presentation, Shapes, ShoppingBag, Sparkles } from "lucide-react";
 import { useGameStore } from "@/store/useGameStore";
 import { useJournal, usePracticeDay } from "../explorer/journal";
 import type { Journal, Trail } from "@/lib/explorer";
@@ -49,6 +49,7 @@ function Room({profile}:{profile:string}){
     {!ready?<p role="status">Opening your classroom…</p>:<>
       {area==="room"?<>
         <div className={s.studio}><h1>{name}’s classroom</h1>
+          <button className={s.workshop} onClick={()=>go({name:"workshop"})}><Presentation/> Math workshop</button>
           <button onClick={()=>go({name:"studio",from:"classroom"})}><Play/> Learn with Pip</button>
         </div>
         <div className={s.layout}>

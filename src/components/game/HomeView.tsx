@@ -204,7 +204,7 @@ function LearningLinks({profile,level}:{profile:string;level:Level}) {
     <button aria-label="My classroom" aria-describedby="week-summary" onClick={()=>setView({name:"classroom"})}>
       <span className={styles.pet}><PetArt pet={pet}/></span>
       <span><strong>My classroom</strong>
-        <span id="week-summary">Weekly plan &amp; {pet.name}’s pet shop
+        <span id="week-summary">Math workshop &amp; {pet.name}’s pet shop
           {ready && <span className={styles.pathStars}>{plan.tasks.map(task=>
             <Star key={task.subject+task.id} aria-hidden="true" fill={task.done?"#ffca40":"none"}/>)}{plan.done} of {plan.tasks.length} this week</span>}
         </span>
