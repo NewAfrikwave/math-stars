@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useGameStore, profileFetch } from "@/store/useGameStore";
 import { SchoolPractice } from "@/components/game/SchoolPractice";
 import { Explorer } from "@/components/game/explorer/Explorer";
+import { PracticeWorlds } from "@/components/game/explorer/Worlds";
 import { LearningPaths } from "@/components/game/LearningPaths";
 import { HomeView } from "@/components/game/HomeView";
 import { DomainView } from "@/components/game/DomainView";
@@ -390,6 +391,8 @@ function renderView(
       return <LandingView />;
     case "home":
       return <HomeView />;
+    case "worlds":
+      return <PracticeWorlds initial={view.world}/>;
     case "paths":
       return <LearningPaths initial={view.subject}/>;
     case "explorer":

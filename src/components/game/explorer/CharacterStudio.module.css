@@ -43,6 +43,7 @@
 .eyeLeft {left:32%}.eyeRight {right:32%}
 .nose {top:50%;left:46%;width:8%;height:7%;border-radius:45%}
 .smile {top:57%;left:41%;width:18%;height:7%;border-bottom:3px solid #582e32;border-radius:0 0 60% 60%}
+.aurora {top:69%;left:26%;width:48%;height:23%;background:repeating-linear-gradient(120deg,#362772 0 11%,#9d79f7 11% 19%,#54edce 19% 28%,#ffe666 28% 35%);clip-path:polygon(4% 0,50% 15%,96% 0,100% 26%,78% 37%,91% 82%,73% 76%,66% 100%,55% 42%,24% 37%,0 25%)}
 .scarf {top:72%;left:33%;width:34%;height:14%;background:#e57047;clip-path:polygon(0 0,50% 26%,100% 0,82% 47%,63% 57%,69% 100%,45% 78%,35% 55%,9% 38%)}
 .pin {top:78%;right:23%;color:#ffdf75;font-size:1.35em;text-shadow:0 1px 2px #754318}
 .glasses {top:46%;left:43%;width:14%;height:2%;background:#344875}

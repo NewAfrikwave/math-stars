@@ -35,6 +35,7 @@ type Props={
 
 export function DiscoveryMap({entries,day,level,finished,go,play,books,room,post}:Props) {
   const [subject,setSubject]=useState("All");
+  const open=useGameStore(state=>state.setView);
   const sound=useGameStore(state=>state.soundOn);
   const {stops,next,completed}=pathProgress(level,entries,day);
   const crown=characterRewards(entries,0).crown;
@@ -48,6 +49,8 @@ export function DiscoveryMap({entries,day,level,finished,go,play,books,room,post
     .map(id=>({id,icon:library[id][0],category:library[id][1],title:trails[id][0],
       note:topic(id),action:()=>go(id)}));
   items.push(
+    {id:"grove",icon:Sparkles,category:"Math",title:"Firefly Grove",note:"Light the lanterns in equal groups",action:()=>open({name:"worlds",world:"grove"})},
+    {id:"sky",icon:Compass,category:"Math",title:"Sky Harbor",note:"Jump along a number line",action:()=>open({name:"worlds",world:"sky"})},
     {id:"workshop",icon:Shell,category:"Math",title:discoveries.workshop.title,note:"Pack a shell order",action:()=>play("workshop")},
     {id:"shell-post",icon:Compass,category:"Math",title:"Pip’s Trading Post",note:"Trade shells and read a delivery note",action:post},
     {id:"books",icon:BookOpen,category:"Reading",title:"My bookshelf",note:"Read a book with Pip",action:books},

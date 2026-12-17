@@ -22,6 +22,7 @@ function Portrait({ look, turn = 0 }: { look: Character; turn?: number }) {
     <i className={s.nose}/><i className={s.smile}/>
     {look.gear === "bow" && <i className={s.bow}/>}
     {look.gear === "headband" && <i className={s.headband}/>}
+    {look.gear === "aurora" && <i className={s.aurora}/>}
     {look.gear === "scarf" && <i className={s.scarf}/>}
     {look.gear === "pin" && <i className={s.pin}>★</i>}
     {look.gear === "glasses" && <i className={s.glasses}/>}

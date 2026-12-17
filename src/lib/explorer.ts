@@ -1,3 +1,4 @@
+import { validWorld } from "./practice-worlds";
 import { validRecall } from "./retention";
 import { dayOffset } from "./calendar";
 export { dayKey, dayOffset } from "./calendar";
@@ -16,6 +17,9 @@ export const trails = {
 } as const;
 export type Trail = keyof typeof trails;
 export const skills = {
+  lanterns:["Combine equal groups of lights","Draw three lanterns with four dots each. Count by fours to find the total."],
+  sharing:["Share equally","Share twelve objects equally between three plates. Check that each plate has the same number."],
+  balloon:["Move in equal jumps","Draw a number line. Choose a start and take three equal jumps, saying each landing number."],
   five: ["Make five", "Put out three spoons. Ask how many more make five."],
   ten: ["Find the missing part of ten", "Show six fingers. Count the fingers still folded down."],
   twenty: ["Find missing parts within twenty", "Start at 13. Count on to 20 and explain how many more you needed."],
@@ -59,7 +63,7 @@ export function skillInfo(id:string): readonly [string,string] | undefined {
   if(q && id === lessonId+"."+Number(step)) return [q.prompt, q.hint];
 }
 export function knownStamp(id:string) {
-  return id==="reef" || id==="workshop" || id==="shell-post" || bookSets.some(set=>id==="bookset-"+set.id) || has(trails,id) || lessons.some(l=>id === "school-"+l.id);
+  return id==="grove" || id==="sky" || id==="reef" || id==="workshop" || id==="shell-post" || bookSets.some(set=>id==="bookset-"+set.id) || has(trails,id) || lessons.some(l=>id === "school-"+l.id);
 }
 export function validEntry(raw:unknown): raw is Entry {
   if(!raw || typeof raw !== "object") return false;
@@ -67,6 +71,7 @@ export function validEntry(raw:unknown): raw is Entry {
   if(typeof e.key!=="string" || e.key.length>100 || typeof e.value!=="string" || !Number.isSafeInteger(e.at) || e.at<=0 || e.at>Date.now()+86400000) return false;
   if(e.key===readingKey) return isBand(e.value);
   const p=e.key.split("/");
+  if(p[0]==="world") return validWorld(p,e.value);
   if(p[0]==="recall") return p.length===2 && validRecall(p[1],e.value,e.at);
   if(p[0]==="post-guide") return p.length===2 && postGuides.some(guide=>guide===p[1]) && e.value==="seen";
   if(p[0]==="character") return p.length===2 && validCharacterPart(p[1], e.value);
