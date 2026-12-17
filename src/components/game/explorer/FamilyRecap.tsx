@@ -1,5 +1,7 @@
 "use client";
 import { dayOffset,outcomes,skillInfo,independentAfterHelp,practiceWeek,pathProgress,trails } from "@/lib/explorer";
+import { domainsForLevel } from "@/lib/rewards";
+import { studioState } from "@/lib/pip-studio";
 import { FamilyWeek } from "../classroom/Classroom";
 import { FamilyPaths } from "../LearningPaths";
 import type { PathSnapshot } from "@/lib/learning-paths";
@@ -18,6 +20,10 @@ export function FamilyRecap({profile,name,level,dates,snapshot}:{snapshot?:PathS
   const path=pathProgress(level,entries,day);
   const improved=independentAfterHelp(entries,day);
   const active=week.filter(d=>d.activities>0).length;
+  const studio=domainsForLevel(level).flatMap(domain=>domain.lessons).flatMap(lesson=>{
+    const {finish}=studioState(lesson.id,entries);
+    return finish?[{title:lesson.title,finish}]:[];
+  }).sort((a,b)=>b.finish.at-a.finish.at);
   const post=postTakeaway(entries,start);
   const latest=Object.entries(outcomes(entries,dayOffset(day,1),start)).sort((a,b)=>b[1].at-a[1].at);
   const completed=latest.filter(([,e])=>e.kind==="solo");
@@ -33,6 +39,13 @@ export function FamilyRecap({profile,name,level,dates,snapshot}:{snapshot?:PathS
   return <article className={s.recap}><h2>{name}’s practice recap</h2>
     {!ready?<p role="status">Opening practice records…</p>:<>
       {snapshot && <FamilyPaths snapshot={snapshot} entries={entries} level={level}/>}
+      {studio.length>0 && <section className={s.week}>
+        <h3>Learn with Pip · {studio.length} reviewed</h3>
+        <p>Guided lessons are separate from graded scores. These are the latest results for each lesson.</p>
+        <details><summary>See guided lessons</summary>
+          {studio.map(({title,finish})=><p key={title}>{title} · {finish.value==="reviewed"?"Read along":finish.value==="solo"?"Final question solved independently":"Final question solved with help"}</p>)}
+        </details>
+      </section>}
       {snapshot && <FamilyWeek level={level} snapshot={snapshot} dates={dates} entries={entries} day={day}/>}
       <section className={s.week}>
         <h3>Discovery path · {path.completed} of 3 today</h3>

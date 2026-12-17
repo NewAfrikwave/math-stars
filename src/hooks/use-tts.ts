@@ -58,7 +58,7 @@ interface UseTTSResult {
   /** Speak the given text. Cancels any currently playing speech. */
   speak: (text: string, opts?: { speed?: number }) => void;
   /** Speak immediately with the device voice. Use inside a user gesture. */
-  speakImmediately: (text: string, opts?: { speed?: number }) => void;
+  speakImmediately: (text: string, opts?: { speed?: number; onFinish?: (played:boolean)=>void }) => void;
   /** Stop any current playback. */
   stop: () => void;
 }
@@ -213,9 +213,12 @@ export function useTTS(): UseTTSResult {
   );
 
   const speakImmediately = useCallback(
-    (text: string, opts?: { speed?: number }) => {
+    (text: string, opts?: { speed?: number; onFinish?: (played:boolean)=>void }) => {
       const clean = speakableText(text);
-      if (!clean || typeof window === "undefined" || !("speechSynthesis" in window)) return;
+      if (!clean || typeof window === "undefined" || !window.speechSynthesis || typeof SpeechSynthesisUtterance==="undefined") {
+        opts?.onFinish?.(false);
+        return;
+      }
       const request = ++speechRequest;
       const audio = getAudio();
       audio.pause();
@@ -235,11 +238,14 @@ export function useTTS(): UseTTSResult {
         if (request === speechRequest) updateSpeechState({ ownerId: id, speaking: true, loading: false, error: null });
       };
       utterance.onend = () => {
-        if (request === speechRequest) updateSpeechState({ ownerId: null, speaking: false, loading: false, error: null });
+        if (request !== speechRequest) return;
+        updateSpeechState({ ownerId: null, speaking: false, loading: false, error: null });
+        opts?.onFinish?.(true);
       };
       utterance.onerror = (event) => {
         if (request === speechRequest && event.error !== "canceled") {
-          updateSpeechState({ ownerId: id, speaking: false, loading: false, error: "Your device could not play the celebration." });
+          updateSpeechState({ ownerId: id, speaking: false, loading: false, error: "Your device could not play this voice." });
+          opts?.onFinish?.(false);
         }
       };
       updateSpeechState({ ownerId: id, speaking: false, loading: false, error: null });

@@ -43,7 +43,7 @@ export function speakableText(text: string): string {
     const num = Number(n);
     const den = Number(d);
     if (DENOM_WORDS[den]) {
-      const plural = num > 1 ? `${DENOM_WORDS[den]}s` : DENOM_WORDS[den];
+      const plural = num === 1 ? DENOM_WORDS[den] : den === 2 ? "halves" : DENOM_WORDS[den]+"s";
       return `${numberToWords(num)} ${plural}`;
     }
     return `${numberToWords(num)} over ${numberToWords(den)}`;
@@ -62,7 +62,7 @@ export function speakableText(text: string): string {
   // leave ASCII hyphens alone so words like "twenty-one" stay intact.
   s = s.replace(/×/g, " times ");
   s = s.replace(/÷/g, " divided by ");
-  s = s.replace(/-/g, " minus "); // unicode minus
+  s = s.replace(/−|(?<=\d)\s*-\s*(?=\d)|\s-\s/g, " minus ");
   s = s.replace(/\+/g, " plus ");
   s = s.replace(/=/g, " equals ");
   s = s.replace(/≥/g, " is greater than or equal to ");

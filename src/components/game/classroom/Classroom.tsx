@@ -48,7 +48,9 @@ function Room({profile}:{profile:string}){
     </header>
     {!ready?<p role="status">Opening your classroom…</p>:<>
       {area==="room"?<>
-        <h1>{name}’s classroom</h1>
+        <div className={s.studio}><h1>{name}’s classroom</h1>
+          <button onClick={()=>go({name:"studio",from:"classroom"})}><Play/> Learn with Pip</button>
+        </div>
         <div className={s.layout}>
           <div>
             <div className={s.scene}>

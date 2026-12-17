@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState, type ReactNode } from "react";
-import { ArrowRight, BookOpen, Calculator, ChevronRight, CloudDownload, Flame, Gift, FlaskConical, Gamepad2, GraduationCap, Shapes, Map, Menu, Printer, RefreshCcw, Settings, ShieldQuestion, Sparkles, Star, Trophy, Users, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowRight, BookOpen, Calculator, ChevronRight, CloudDownload, Flame, Gift, PlayCircle, FlaskConical, Gamepad2, GraduationCap, Shapes, Map, Menu, Printer, RefreshCcw, Settings, ShieldQuestion, Sparkles, Star, Trophy, Users, Volume2, VolumeX, X } from "lucide-react";
 import { CURRICULUM } from "@/lib/curriculum";
 import { PRESCHOOL_CURRICULUM } from "@/lib/preschool";
 import { KINDERGARTEN_CURRICULUM } from "@/lib/kindergarten";
@@ -105,6 +105,7 @@ export function HomeView() {
           <Adventure art="games" icon={<Gamepad2/>} title="Math Arcade" action={()=>setView({name:"arcade"})}/>
         </div>
         <div className={styles.extras}>
+          <Kit label="Learn with Pip" icon={<PlayCircle/>} action={()=>setView({name:"studio"})}/>
           <Kit label="My character & room" icon={profile && <span className={styles.portrait}><HomeCharacter key={profile} profile={profile}/></span>} action={()=>setView({name:"explorer",room:true})}/>
           <Kit label="Times Table Lab" icon={<Calculator/>} action={()=>setView({name:"times-tables"})}/>
           {settings?.dailyChallengeEnabled !== false && <Kit label="Daily Challenge" icon={<Sparkles/>} action={()=>setView({name:"daily"})}/>}

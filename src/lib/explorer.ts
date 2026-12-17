@@ -1,3 +1,4 @@
+import { validStudio } from "./pip-studio";
 import { validValley } from "./star-valley";
 import { validPet } from "./classroom-pet";
 import { validWorld } from "./practice-worlds";
@@ -73,6 +74,7 @@ export function validEntry(raw:unknown): raw is Entry {
   if(typeof e.key!=="string" || e.key.length>100 || typeof e.value!=="string" || !Number.isSafeInteger(e.at) || e.at<=0 || e.at>Date.now()+86400000) return false;
   if(e.key===readingKey) return isBand(e.value);
   const p=e.key.split("/");
+  if(p[0]==="studio")return validStudio(p,e.value);
   if(["valley","cabin","crown","valleyhint"].includes(p[0]))return validValley(p,e.value);
   if(p[0]==="pet")return p.length===2 && validPet(p[1],e.value);
   if(p[0]==="world") return validWorld(p,e.value);
