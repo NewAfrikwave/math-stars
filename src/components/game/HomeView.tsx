@@ -106,7 +106,7 @@ export function HomeView() {
         <h2>Choose an adventure</h2>
         <div className={home.subjects}>
           <Adventure art="math" icon={<Shapes/>} title="Pip’s math worlds" action={()=>setView({name:"worlds"})}/>
-          <Adventure art="reading" icon={<BookOpen/>} title="Reading & phonics" action={()=>setView({name:"explorer",books:true})}/>
+          <Adventure art="reading" icon={<BookOpen/>} title="Reading Academy" action={()=>setView({name:"reading-academy"})}/>
           <Adventure art="science" icon={<FlaskConical/>} title="Science" action={()=>setView({name:"explorer",start:"field"})}/>
           <Adventure art="games" icon={<Gamepad2/>} title="Math Arcade" action={()=>setView({name:"arcade"})}/>
         </div>

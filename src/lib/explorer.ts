@@ -1,3 +1,4 @@
+import { validLibrary } from "./reading-academy";
 import { validVoyage } from "./lantern-voyage";
 import { validWorkshop } from "./workshop";
 import { validCompass } from "./skill-compass";
@@ -77,6 +78,7 @@ export function validEntry(raw:unknown): raw is Entry {
   if(typeof e.key!=="string" || e.key.length>100 || typeof e.value!=="string" || !Number.isSafeInteger(e.at) || e.at<=0 || e.at>Date.now()+86400000) return false;
   if(e.key===readingKey) return isBand(e.value);
   const p=e.key.split("/");
+  if(p[0]==="library")return validLibrary(p,e.value);
   if(p[0]==="voyage")return validVoyage(p,e.value);
   if(p[0]==="workshop")return validWorkshop(p,e.value);
   if(p[0]==="compass")return validCompass(p,e.value);
