@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { useGameStore } from "@/store/useGameStore";
 import { hasOfflineParentReport, sealOfflineParentReport, unlockOfflineParentReport } from "@/lib/offline/parent-vault";
-import { clearOfflineDeviceData, loadSnapshot, saveSnapshot } from "@/lib/offline/database";
+import { listSnapshotsWithPrefix, removeSnapshot, clearOfflineDeviceData, loadSnapshot, saveSnapshot } from "@/lib/offline/database";
 import { cn } from "@/lib/utils";
 import { domainsForLevel, REWARD_PRESETS, type RewardMission, type RewardTargetType } from "@/lib/rewards";
 import { FamilyRecap } from "./explorer/FamilyRecap";
@@ -320,6 +320,8 @@ export function ParentView() {
       setDeletingId(null);
       return;
     }
+    const pictures=await listSnapshotsWithPrefix("artwork:"+profile.id+":").catch(()=>[]);
+    await Promise.all(pictures.map(item=>removeSnapshot(item.key).catch(()=>{})));
     const remaining = profiles.filter((item) => item.id !== profile.id);
     setProfiles(remaining);
     if (selectedProfileId === profile.id) {
