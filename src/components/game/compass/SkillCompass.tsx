@@ -112,6 +112,7 @@ function CompassPage({profile,level}:Learner){
             {intro?<p>{check.answers.length>r.index+4?"✓ Both done":check.answers.length>r.index?"One more to go":"2 questions"}</p>:<>
               <p>{r.resume?r.marks.length+" of 4 done":r.today?"✓ Practiced today":tiers[r.tier]}</p>
               <button aria-label={action(r)+" "+r.focus.title} onClick={()=>open(r.index)}>{action(r)} <ChevronRight size={18}/></button>
+              <button onClick={()=>go({name:"workshop",index:r.index,from:"compass"})} aria-label={"Build "+r.focus.title+" on the whiteboard"}>Whiteboard</button>
               <button onClick={()=>go({name:"studio",lessonId:r.focus.id})} aria-label={"Learn "+r.focus.title+" with Pip"}><BookOpen size={18}/> Learn with Pip</button>
             </>}
           </section>)}

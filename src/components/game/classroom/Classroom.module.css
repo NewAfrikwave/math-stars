@@ -108,5 +108,12 @@
 
 
 .studio {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:10px 0 20px}
-.studio h1 {margin:0}
+.studio h1 {margin:0 auto 0 0}
+.studio button.workshop {background:#106452;color:white}
+@media(max-width:620px){
+  .studio {padding:13px;gap:8px}
+  .studio h1 {width:100%;margin:0}
+  .studio button {font-size:.93rem;padding:10px 4px;flex:1}
+  .studio button svg {display:none}
+}
 .studio button {background:#6342c9;color:white}
