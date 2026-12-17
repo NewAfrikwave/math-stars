@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useGameStore, profileFetch } from "@/store/useGameStore";
 import { SchoolPractice } from "@/components/game/SchoolPractice";
 import { Explorer } from "@/components/game/explorer/Explorer";
+import { SkillCompass } from "@/components/game/compass/SkillCompass";
 import { PipStudio } from "@/components/game/studio/PipStudio";
 import { StarValley } from "@/components/game/valley/StarValley";
 import { Classroom } from "@/components/game/classroom/Classroom";
@@ -109,7 +110,7 @@ export default function Page() {
   const setSiteSettings = useGameStore((s) => s.setSiteSettings);
   const siteSettings = useGameStore((s) => s.siteSettings);
   const [installOpen, setInstallOpen] = useState(false);
-  const immersiveView = view.name === "studio" || view.name === "valley" || view.name === "home" || view.name === "times-tables" || view.name === "arcade" || view.name === "admin";
+  const immersiveView = view.name === "compass" || view.name === "studio" || view.name === "valley" || view.name === "home" || view.name === "times-tables" || view.name === "arcade" || view.name === "admin";
 
   useEffect(() => {
     const openInstall = () => setInstallOpen(true);
@@ -394,6 +395,8 @@ function renderView(
       return <LandingView />;
     case "home":
       return <HomeView />;
+    case "compass":
+      return <SkillCompass />;
     case "studio":
       return <PipStudio initial={view.lessonId} from={view.from}/>;
     case "valley":
