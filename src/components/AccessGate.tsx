@@ -95,35 +95,18 @@ export function AccessGate({ authenticated, staleSession = false, children }: { 
 
   return (
     <main id="main-content" className="min-h-screen overflow-hidden bg-[#fffaf0] text-[#351d10]">
+      {!signInPage ? <PublicLanding /> : <>
       <header className="relative z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
-          <a href="/" className="flex items-center" aria-label="Math Stars home">
-            <Image
-              src="/brand/math-stars-logo.png"
-              alt="Math Stars"
-              width={1400}
-              height={360}
-              priority
-              unoptimized
-              className="h-12 w-auto sm:h-14"
-            />
+        <div className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between px-4">
+          <a href="/" aria-label="Math Stars home">
+            <Image src="/home/logo.webp" alt="Math Stars" width={500} height={129} priority unoptimized className="h-9 w-auto sm:h-14" />
           </a>
-
-          {!signInPage && <nav className="hidden items-center gap-9 text-sm font-bold text-slate-700 lg:flex" aria-label="Landing page">
-            <a href="#journey" className="transition-colors hover:text-emerald-800">Try a game</a>
-            <a href="#arcade" className="transition-colors hover:text-emerald-800">Games</a>
-            <a href="#parents" className="transition-colors hover:text-emerald-800">For Parents</a>
-            <a href="/privacy" className="transition-colors hover:text-emerald-800">Privacy</a>
-          </nav>}
-
-          <a href={signInPage ? "/" : "/signin"} className="inline-flex h-11 items-center gap-2 rounded-full bg-[#193956] px-5 text-sm font-bold text-white transition-colors hover:bg-[#255165]">
-            <LockKeyhole className="h-4 w-4" aria-hidden="true" />
-            <span>{signInPage ? "Back home" : "Family sign in"}</span>
+          <a href="/" className="inline-flex h-11 items-center gap-2 rounded-full bg-[#193956] px-4 text-sm font-bold text-white">
+            <LockKeyhole className="h-4 w-4" aria-hidden="true" /> Back home
           </a>
         </div>
       </header>
-
-      {!signInPage ? <PublicLanding /> : <section id="top" className="relative flex min-h-[calc(100vh-5rem)] items-center bg-gradient-to-b from-[#fffaf0] to-rose-50/50 px-5 pb-12 pt-8 sm:px-8 sm:pt-10">
+      <section id="top" className="relative flex min-h-[calc(100vh-5rem)] items-center bg-gradient-to-b from-[#fffaf0] to-rose-50/50 px-5 pb-12 pt-8 sm:px-8 sm:pt-10">
         <div className="mx-auto w-full max-w-6xl text-center">
           <>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-rose-600">Private family access</p>
@@ -216,7 +199,7 @@ export function AccessGate({ authenticated, staleSession = false, children }: { 
           </p>
           </>
         </div>
-      </section>}
+      </section></>}
     </main>
   );
 }

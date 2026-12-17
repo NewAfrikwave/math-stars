@@ -311,8 +311,9 @@ function preschoolQuestion(gameKey: ArcadeGameKey, index: number, rng: Rng) {
     return choiceQuestion(`${gameKey}-${index}`, `${slices} pizza slices are shared equally by 2 friends. How many slices does each friend get?`, slices / 2, rng, "Give one slice to each friend, then repeat.", "🍕  👧🏾  👦🏾");
   }
   if (gameKey === "treasure-match") {
-    const answer = Math.max(a, b);
-    return choiceQuestion(`${gameKey}-${index}`, `Which number is bigger: ${a} or ${b}?`, answer, rng, "Point to each number and choose the bigger one.", "🧰 ✨ 🧰");
+    const other = a === b ? b + 1 : b;
+    const answer = Math.max(a, other);
+    return choiceQuestion(`${gameKey}-${index}`, `Which number is bigger: ${a} or ${other}?`, answer, rng, "Point to each number and choose the bigger one.", "🧰 ✨ 🧰");
   }
   if (gameKey === "rocket-builder") {
     const answer = Math.min(10, a + b);
