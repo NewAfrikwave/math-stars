@@ -16,6 +16,8 @@ import { pathProgress, trails } from "@/lib/explorer";
 import { usePracticeDay, useJournal } from "./explorer/journal";
 import { HomeBrand, PipLandscape } from "../HomeBrand";
 import home from "../HomePage.module.css";
+import { valleyProgress } from "@/lib/star-valley";
+import type { Level } from "@/lib/types";
 import { weeklyPlan } from "@/lib/classroom-plan";
 import { completedDates } from "@/lib/retention";
 import { readPet } from "@/lib/classroom-pet";
@@ -161,7 +163,7 @@ function Kit({ icon, label, action }: {icon:ReactNode; label:string; action:()=>
   return <button onClick={action}>{icon}{label}</button>;
 }
 
-function LearningLinks({profile,level}:{profile:string;level:string}) {
+function LearningLinks({profile,level}:{profile:string;level:Level}) {
   const {entries,ready}=useJournal(profile);
   const day=usePracticeDay();
   const setView=useGameStore(state=>state.setView);
@@ -175,7 +177,18 @@ function LearningLinks({profile,level}:{profile:string;level:string}) {
     checkpoint:checkpoint?.lessonId
   },completedDates(progress),entries,day);
   const pet=readPet(entries);
+  const valley=valleyProgress(entries,day,level);
   return <div className={styles.quick}>
+    <button className={styles.valley} aria-label="Explore Star Valley" aria-describedby="valley-today" onClick={()=>setView({name:"valley"})}>
+      <Image alt="" src="/home/star-valley.webp" width={240} height={180} sizes="130px"/>
+      <span><strong>Star Valley</strong>
+        <span id="valley-today">Explore my world
+          {ready && <span className={styles.pathStars}>{valley.route.map(stop=>
+            <Star key={stop.id} aria-hidden="true" fill={stop.done?"#ffca40":"none"}/>)}{valley.count} of 4 today</span>}
+        </span>
+      </span>
+      <ChevronRight/>
+    </button>
     <button onClick={()=>setView({name:"explorer"})}>
       <Image alt="" src="/journey-activity.webp" width={240} height={180} sizes="130px"/>
       <span><strong>My discovery path</strong>

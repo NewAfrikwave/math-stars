@@ -7,6 +7,7 @@ import { useJournal, usePracticeDay } from "../explorer/journal";
 import type { Journal, Trail } from "@/lib/explorer";
 import { completedDates, displayDay } from "@/lib/retention";
 import type { PathSnapshot } from "@/lib/learning-paths";
+import { places, stops } from "@/lib/star-valley";
 import { weeklyPlan, type WeeklyTask } from "@/lib/classroom-plan";
 import { readPet, wallet } from "@/lib/classroom-pet";
 import { PetArt, PetShop } from "./Pet";
@@ -95,10 +96,20 @@ function Room({profile}:{profile:string}){
 
 export function FamilyWeek({level,snapshot,dates,entries,day}:{level:string;snapshot:PathSnapshot;dates:Record<string,string>;entries:Journal;day:string}){
   const plan=weeklyPlan(level,snapshot,dates,entries,day);
+  const today=Object.values(entries).filter(e=>e.key.startsWith("valley/"+day+"/"));
   return <section className={s.family}>
     <h3>Classroom week · {plan.done} of 5</h3>
     <p>{displayDay(plan.start)} – {displayDay(plan.end)} · Two different math lessons, two books and one discovery stop. Replays count once per activity this week.</p>
     {plan.next && <p><b>Suggested next · {plan.next.title}</b><br/>{plan.next.reason}</p>}
+    {entries["crown/"+day+"/"+level] && <p>Today’s bonus crown earned in Math Kingdom.</p>}
+    {today.length>0 && <details><summary>Star Valley practice today</summary>
+      {stops.map(id=>{
+        const attempts=today.filter(e=>e.key.split("/")[2]===id);
+        const helped=attempts.filter(e=>e.value==="helped").length;
+        return attempts.length>0 && <p key={id}>{places[id].title} · {attempts.length} solved · {helped} with help or a retry</p>;
+      })}
+      <p>Map practice earns clubhouse items. It is separate from lesson and book completion.</p>
+    </details>}
     <details><summary>See this week’s activities</summary>
       {plan.tasks.map(task=><p key={task.id}>{task.subject} · {task.title} · {task.done?"Practiced":"Suggested"}</p>)}
     </details>
