@@ -2,6 +2,7 @@
 import { dayOffset,outcomes,skillInfo,independentAfterHelp,practiceWeek,pathProgress,trails } from "@/lib/explorer";
 import { domainsForLevel } from "@/lib/rewards";
 import { studioState } from "@/lib/pip-studio";
+import { CompassReport } from "../compass/SkillCompass";
 import { FamilyWeek } from "../classroom/Classroom";
 import { FamilyPaths } from "../LearningPaths";
 import type { PathSnapshot } from "@/lib/learning-paths";
@@ -38,6 +39,7 @@ export function FamilyRecap({profile,name,level,dates,snapshot}:{snapshot?:PathS
   const next=latest.find(([,e])=>e.kind==="helped" || e.kind==="hint");
   return <article className={s.recap}><h2>{name}’s practice recap</h2>
     {!ready?<p role="status">Opening practice records…</p>:<>
+      <CompassReport entries={entries} level={level} day={day} completed={snapshot?.completed}/>
       {snapshot && <FamilyPaths snapshot={snapshot} entries={entries} level={level}/>}
       {studio.length>0 && <section className={s.week}>
         <h3>Learn with Pip · {studio.length} reviewed</h3>
